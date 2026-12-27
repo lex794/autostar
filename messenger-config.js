@@ -4,5 +4,5 @@
  * Viber: viber.me/номер — для зареєстрованого Viber Business account.
  */
 window.AUTOSTAR_CONTACTS = {
-  phoneNumber: "380963214788"
+  phoneNumber: "380992909950"
 };

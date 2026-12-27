@@ -1,375 +1,551 @@
-<!DOCTYPE html>
-<html lang="uk" class="scroll-smooth">
+<!doctype html>
+<html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoStar — Автозапчастини з доставкою | Стрий</title>
-    <meta name="description" content="Оригінальні автозапчастини та аналоги у Стрию.  Низькі ціни, гарантія якості.">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            blue: '#0f172a',    /* Slate 900 */
-                            red: '#dc2626',     /* Red 600 */
-                            accent: '#2563eb',  /* Blue 600 */
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Montserrat', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <title>Автозапчастини у Стрию — AutoStar | Підбір за VIN</title>
+  <meta name="description" content="AutoStar — магазин автозапчастин у Стрию, вул. Олесницького, 9. Підбір за VIN та OEM, оливи, фільтри, гальма, ходова й автоаксесуари. Замовлення у Viber або Telegram.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="AutoStar">
+  <meta name="geo.region" content="UA-46">
+  <meta name="geo.placename" content="Стрий, Львівська область">
+  <link rel="canonical" href="https://lex794.github.io/autostar/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:url" content="https://lex794.github.io/autostar/">
+  <meta property="og:site_name" content="AutoStar">
+  <meta property="og:title" content="Автозапчастини у Стрию — AutoStar">
+  <meta property="og:description" content="Магазин автозапчастин у Стрию. Підбір за VIN та OEM. Запитайте ціну й наявність у Viber або Telegram.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Автозапчастини у Стрию — AutoStar">
+  <meta name="twitter:description" content="Підбір автозапчастин за VIN та OEM у Стрию. Звертайтеся до AutoStar.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoPartsStore",
+    "name": "AutoStar",
+    "description": "Магазин автозапчастин у Стрию. Підбір деталей за VIN-кодом, OEM-номером або назвою запчастини.",
+    "url": "https://lex794.github.io/autostar/",
+    "telephone": "+380963214788",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "вулиця Олесницького, 9",
+      "addressLocality": "Стрий",
+      "addressRegion": "Львівська область",
+      "postalCode": "82400",
+      "addressCountry": "UA"
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "Стрий"
+    },
+    "knowsAbout": [
+      "автозапчастини",
+      "підбір автозапчастин за VIN",
+      "підбір автозапчастин за OEM",
+      "автомобільні фільтри",
+      "моторні оливи",
+      "гальмівні колодки",
+      "деталі підвіски",
+      "деталі двигуна",
+      "автоаксесуари"
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #101722;
+      --ink-2: #172231;
+      --muted: #647184;
+      --line: #e5e9ef;
+      --paper: #f5f7fa;
+      --white: #fff;
+      --red: #e7473f;
+      --red-dark: #c9342e;
+      --blue: #2e6ee8;
+      --green: #2f9b72;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(16, 23, 34, .10);
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; color: var(--ink); background: var(--white); font-family: "DM Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .topline { background: #0c121b; color: #b6c0cd; font-size: 12px; letter-spacing: .02em; }
+    .topline-inner { min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .topline-left, .topline-right { display: flex; align-items: center; gap: 18px; }
+    .topline a { color: #fff; transition: color .2s ease; }
+    .topline a:hover { color: #ff817a; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #64c99a; display: inline-block; margin-right: 7px; }
+    .site-header { position: sticky; z-index: 20; top: 0; background: rgba(255,255,255,.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(16,23,34,.07); }
+    .header-inner { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; color: #fff; background: var(--red); border-radius: 12px 12px 12px 4px; font-family: Manrope, sans-serif; font-size: 17px; font-weight: 800; letter-spacing: -.08em; box-shadow: 0 7px 16px rgba(231,71,63,.22); }
+    .brand-name { font: 800 21px/1 Manrope, sans-serif; letter-spacing: -.065em; }
+    .brand-name span { color: var(--red); }
+    .brand-caption { display: block; margin-top: 4px; color: #8893a2; font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: 31px; margin-left: auto; }
+    .nav a { color: #465365; font-size: 13px; font-weight: 700; transition: color .2s ease; }
+    .nav a:hover { color: var(--red); }
+    .header-actions { display: flex; align-items: center; gap: 14px; }
+    .header-phone { font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .header-phone small { display: block; margin-bottom: 3px; color: #929cab; font-size: 10px; font-weight: 600; }
+    .btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border: 0; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 800; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #fff; background: var(--red); box-shadow: 0 9px 22px rgba(231,71,63,.22); }
+    .btn-primary:hover { background: var(--red-dark); box-shadow: 0 12px 28px rgba(231,71,63,.29); }
+    .btn-dark { color: #fff; background: var(--ink); }
+    .btn-dark:hover { background: #263447; }
+    .btn-light { color: var(--ink); background: #fff; border: 1px solid var(--line); }
+    .btn-light:hover { background: #f8fafc; }
+    .btn svg { width: 17px; height: 17px; }
+    .menu-toggle { display: none; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: #fff; cursor: pointer; }
+    .menu-toggle svg { width: 21px; height: 21px; }
 
-    <style>
-        /* Додаткові стилі */
-        body { font-family: 'Inter', sans-serif; }
-        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
-        
-        .hero-bg {
-            background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed; /* Ефект паралаксу */
-        }
-        
-        /* Анімація для кнопки дзвінка */
-        .pulse-btn {
-            animation: pulse-animation 2s infinite;
-        }
-        
-        @keyframes pulse-animation {
-            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(37, 99, 235, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
-        }
-    </style>
+    .hero { position: relative; overflow: hidden; min-height: 600px; display: flex; align-items: center; color: #fff; background: #101722; isolation: isolate; }
+    .hero::before { content: ""; position: absolute; z-index: -2; inset: 0; background: url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=2200&q=85") center 48% / cover no-repeat; transform: scale(1.015); }
+    .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(10,16,25,.96) 0%, rgba(10,16,25,.88) 43%, rgba(10,16,25,.42) 100%), linear-gradient(0deg, rgba(10,16,25,.3), transparent 40%); }
+    .hero-content { max-width: 720px; padding: 88px 0 150px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: #ff9a94; font-size: 11px; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--red); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 700px; margin: 22px 0 20px; font: 800 clamp(42px, 6vw, 72px)/1.04 Manrope, sans-serif; letter-spacing: -.065em; }
+    h1 span { color: #ff7068; }
+    .hero-copy { max-width: 545px; margin-bottom: 30px; color: #c1cad5; font-size: 17px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-actions .btn { min-height: 54px; padding-inline: 23px; }
+    .hero-note { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 30px; color: #aeb8c5; font-size: 12px; font-weight: 600; }
+    .hero-note span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-note svg { width: 15px; height: 15px; color: #77d2a6; }
+    .hero-stamp { position: absolute; right: max(4.5vw, calc((100vw - var(--max))/2)); bottom: 112px; display: flex; align-items: center; gap: 13px; color: rgba(255,255,255,.7); font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; writing-mode: vertical-rl; }
+    .hero-stamp::before { content: ""; width: 1px; height: 56px; background: rgba(255,255,255,.4); }
+
+    .quick-request-wrap { position: relative; z-index: 2; margin-top: -66px; }
+    .quick-request { display: grid; grid-template-columns: 1.1fr 1.35fr 1.05fr auto; align-items: end; gap: 15px; padding: 23px; background: #fff; border: 1px solid rgba(16,23,34,.06); border-radius: 16px; box-shadow: var(--shadow); }
+    .quick-title { align-self: center; padding: 0 10px 0 2px; }
+    .quick-title strong { display: block; margin-bottom: 5px; font: 800 19px/1.2 Manrope, sans-serif; letter-spacing: -.04em; }
+    .quick-title span { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .field label { display: block; margin-bottom: 8px; color: #526074; font-size: 11px; font-weight: 800; }
+    .field input { width: 100%; height: 48px; padding: 0 13px; color: var(--ink); background: #f7f8fa; border: 1px solid #e8ebf0; border-radius: 8px; outline: none; font-size: 13px; transition: border .2s, box-shadow .2s, background .2s; }
+    .field input:focus { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(46,110,232,.10); }
+    .quick-request .btn { height: 48px; min-height: 48px; white-space: nowrap; }
+    .form-note { margin: 10px 4px 0; color: #8994a3; font-size: 10px; line-height: 1.45; }
+
+    .section { padding: 104px 0; }
+    .section-soft { background: var(--paper); }
+    .section-head { max-width: 610px; margin-bottom: 42px; }
+    .section-kicker { margin-bottom: 13px; color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    h2 { margin-bottom: 14px; font: 800 clamp(30px, 4vw, 43px)/1.12 Manrope, sans-serif; letter-spacing: -.055em; }
+    .section-head p { margin-bottom: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .category-card { position: relative; min-height: 188px; display: flex; align-items: flex-start; gap: 20px; padding: 27px; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 15px; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+    .category-card:hover { transform: translateY(-4px); border-color: #f0aaa6; box-shadow: 0 16px 34px rgba(16,23,34,.07); }
+    .category-icon { width: 52px; height: 52px; flex: 0 0 52px; display: grid; place-items: center; color: var(--red); background: #fff0ef; border-radius: 14px; }
+    .category-icon svg { width: 25px; height: 25px; stroke-width: 1.7; }
+    .category-text { position: relative; z-index: 1; }
+    .category-text h3 { margin: 3px 0 8px; font: 800 17px/1.3 Manrope, sans-serif; letter-spacing: -.035em; }
+    .category-text p { max-width: 245px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .category-arrow { position: absolute; right: 23px; bottom: 22px; color: #b2bbc6; font-size: 20px; transition: color .2s, transform .2s; }
+    .category-card:hover .category-arrow { color: var(--red); transform: translateX(4px); }
+
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .why-visual { position: relative; min-height: 445px; overflow: hidden; background: #162333; border-radius: 18px; }
+    .why-visual::before { content: ""; position: absolute; inset: 0; background: url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1100&q=85") center / cover no-repeat; opacity: .8; }
+    .why-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,16,25,.78), transparent 70%); }
+    .visual-label { position: absolute; z-index: 1; right: 22px; bottom: 22px; left: 22px; display: flex; align-items: center; justify-content: space-between; gap: 15px; color: #fff; }
+    .visual-label strong { max-width: 240px; font: 800 21px/1.25 Manrope, sans-serif; letter-spacing: -.04em; }
+    .visual-label span { color: #c3ccd7; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .benefit-list { display: grid; gap: 23px; margin-top: 30px; }
+    .benefit { display: flex; gap: 16px; }
+    .benefit-check { width: 35px; height: 35px; flex: 0 0 35px; display: grid; place-items: center; color: var(--green); background: #eaf7f1; border-radius: 50%; }
+    .benefit-check svg { width: 17px; height: 17px; }
+    .benefit h3 { margin: 1px 0 5px; font: 800 15px/1.35 Manrope, sans-serif; }
+    .benefit p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+
+    .process { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; }
+    .process-card { position: relative; padding: 30px 28px; background: #fff; border: 1px solid var(--line); border-radius: 15px; }
+    .process-number { width: 43px; height: 43px; display: grid; place-items: center; margin-bottom: 25px; color: #fff; background: var(--ink); border-radius: 12px; font: 800 15px Manrope, sans-serif; }
+    .process-card h3 { margin-bottom: 9px; font: 800 18px Manrope, sans-serif; letter-spacing: -.04em; }
+    .process-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .process-card:not(:last-child)::after { content: ""; position: absolute; top: 51px; right: -23px; width: 24px; height: 1px; background: #cbd3dd; }
+
+    .request-band { position: relative; overflow: hidden; padding: 62px; color: #fff; background: var(--ink); border-radius: 18px; }
+    .request-band::after { content: "AS"; position: absolute; top: -65px; right: 25px; color: rgba(255,255,255,.035); font: 800 250px/1 Manrope, sans-serif; letter-spacing: -.1em; pointer-events: none; }
+    .request-band-inner { position: relative; z-index: 1; max-width: 680px; }
+    .request-band .section-kicker { color: #ff817a; }
+    .request-band h2 { max-width: 620px; margin-bottom: 13px; }
+    .request-band p { max-width: 570px; margin-bottom: 24px; color: #b8c2ce; font-size: 14px; line-height: 1.7; }
+
+    .contacts-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: stretch; }
+    .contact-items { display: grid; gap: 22px; margin: 30px 0; }
+    .contact-item { display: flex; align-items: flex-start; gap: 14px; }
+    .contact-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; color: var(--red); background: #fff0ef; border-radius: 12px; }
+    .contact-icon svg { width: 19px; height: 19px; }
+    .contact-item small { display: block; margin-bottom: 5px; color: #8a95a4; font-size: 10px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .contact-item a, .contact-item address { color: var(--ink); font-size: 14px; font-style: normal; font-weight: 700; line-height: 1.55; }
+    .contact-item a:hover { color: var(--red); }
+    .socials { display: flex; gap: 9px; }
+    .socials a { width: 42px; height: 42px; display: grid; place-items: center; color: var(--ink); background: #f0f2f5; border-radius: 11px; transition: color .2s, background .2s, transform .2s; }
+    .socials a:hover { transform: translateY(-2px); color: #fff; background: var(--ink); }
+    .socials svg { width: 18px; height: 18px; }
+    .map-wrap { min-height: 420px; overflow: hidden; background: #e8edf2; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 35px rgba(16,23,34,.07); }
+    .map-wrap iframe { width: 100%; height: 100%; min-height: 420px; border: 0; }
+
+    footer { padding: 27px 0; color: #aab4c1; background: #0c121b; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { color: #fff; font: 800 17px Manrope, sans-serif; letter-spacing: -.05em; }
+    .footer-brand span { color: #ff7068; }
+    .footer-copy { margin-top: 5px; color: #8793a2; font-size: 10px; }
+    .footer-note { font-size: 11px; }
+    .mobile-call { display: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 980px) {
+      .nav { gap: 18px; }
+      .header-phone { display: none; }
+      .quick-request { grid-template-columns: 1fr 1fr; }
+      .quick-title { grid-column: 1 / -1; }
+      .quick-request .btn { width: 100%; }
+      .why-grid { gap: 38px; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-stamp { display: none; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .topline-inner { min-height: 34px; }
+      .topline-left { gap: 0; }
+      .topline-left span:last-child, .topline-right span { display: none; }
+      .header-inner { height: 68px; }
+      .nav { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 13px 20px 20px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 15px 25px rgba(16,23,34,.08); }
+      .nav.is-open { display: flex; flex-direction: column; }
+      .nav a { padding: 14px 5px; border-bottom: 1px solid #eef0f3; font-size: 14px; }
+      .nav a:last-child { border-bottom: 0; }
+      .header-actions .btn { display: none; }
+      .menu-toggle { display: grid; }
+      .hero { min-height: 590px; }
+      .hero::before { background-position: 58% center; }
+      .hero::after { background: linear-gradient(90deg, rgba(10,16,25,.95), rgba(10,16,25,.72)), linear-gradient(0deg, rgba(10,16,25,.35), transparent); }
+      .hero-content { padding: 72px 0 130px; }
+      h1 { font-size: clamp(42px, 12vw, 59px); }
+      .hero-copy { font-size: 15px; }
+      .hero-actions { flex-direction: column; align-items: stretch; max-width: 340px; }
+      .hero-actions .btn { width: 100%; }
+      .hero-note { gap: 12px 16px; font-size: 11px; }
+      .quick-request-wrap { margin-top: -74px; }
+      .quick-request { grid-template-columns: 1fr; padding: 19px; gap: 14px; }
+      .quick-title { grid-column: auto; }
+      .quick-title strong { font-size: 18px; }
+      .section { padding: 76px 0; }
+      .section-head { margin-bottom: 29px; }
+      .category-grid { grid-template-columns: 1fr; gap: 11px; }
+      .category-card { min-height: 146px; padding: 21px; }
+      .category-text p { max-width: 100%; }
+      .why-grid, .contacts-grid { grid-template-columns: 1fr; gap: 32px; }
+      .why-visual { min-height: 300px; }
+      .process { grid-template-columns: 1fr; gap: 12px; }
+      .process-card { padding: 23px; }
+      .process-number { margin-bottom: 18px; }
+      .process-card:not(:last-child)::after { display: none; }
+      .request-band { padding: 34px 25px; }
+      .request-band::after { top: auto; bottom: -30px; right: 0; font-size: 150px; }
+      .map-wrap, .map-wrap iframe { min-height: 320px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .mobile-call { position: fixed; z-index: 15; right: 16px; bottom: 16px; display: inline-flex; width: 54px; height: 54px; align-items: center; justify-content: center; color: #fff; background: var(--red); border-radius: 50%; box-shadow: 0 8px 24px rgba(231,71,63,.35); }
+      .mobile-call svg { width: 22px; height: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+
+    .category-note { margin: 24px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .messenger-actions { display: flex; flex-wrap: wrap; gap: 10px; grid-column: 1 / -1; }
+    .messenger-actions .btn { flex: 1 1 190px; min-height: 48px; }
+    .btn-viber { color: #fff; background: #665cac; }
+    .btn-viber:hover { background: #554a9c; }
+    .messenger-status { grid-column: 1 / -1; margin: -2px 2px 0; color: #7a8796; font-size: 11px; line-height: 1.55; }
+    .contact-static { color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.55; }
+    .faq-list { display: grid; gap: 10px; max-width: 860px; }
+    .faq-list details { padding: 19px 22px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    .faq-list summary { cursor: pointer; color: var(--ink); font-size: 14px; font-weight: 800; }
+    .faq-list details p { margin: 11px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
-
-    <nav class="fixed w-full z-50 top-0 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm" id="navbar">
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="#" class="flex items-center gap-2 group">
-                <div class="bg-brand-red text-white p-2 rounded transform group-hover:rotate-12 transition-transform">
-                    <i class="fa-solid fa-gear text-xl"></i>
-                </div>
-                <span class="text-2xl font-heading font-bold text-brand-blue tracking-tight">Auto<span class="text-brand-red">Star</span></span>
-            </a>
-
-            <div class="hidden md:flex items-center gap-8 font-medium">
-                <a href="#" class="hover:text-brand-red transition-colors">Головна</a>
-                <a href="#benefits" class="hover:text-brand-red transition-colors">Переваги</a>
-                <a href="#catalog" class="hover:text-brand-red transition-colors">Каталог</a>
-                <a href="#contacts" class="hover:text-brand-red transition-colors">Контакти</a>
-            </div>
-
-            <div class="hidden md:block">
-                <a href="tel:+ +380963214788" class="flex items-center gap-2 text-brand-blue font-bold hover:text-brand-red transition-colors">
-                    <i class="fa-solid fa-phone"></i>
-                    <span>+38 (096) 321-47-88</span>
-                </a>
-            </div>
-
-            <button id="mobile-menu-btn" class="md:hidden text-2xl text-brand-blue focus:outline-none">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </div>
-
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full">
-            <div class="flex flex-col p-4 gap-4 font-medium text-center">
-                <a href="#" class="block py-2 hover:bg-slate-50 rounded" onclick="toggleMenu()">Головна</a>
-                <a href="#benefits" class="block py-2 hover:bg-slate-50 rounded" onclick="toggleMenu()">Переваги</a>
-                <a href="#catalog" class="block py-2 hover:bg-slate-50 rounded" onclick="toggleMenu()">Каталог</a>
-                <a href="#contacts" class="block py-2 hover:bg-slate-50 rounded" onclick="toggleMenu()">Контакти</a>
-                <a href="tel:+380963214788" class="block py-2 text-brand-red font-bold">
-                    <i class="fa-solid fa-phone mr-2"></i>Зателефонувати
-                </a>
-            </div>
-        </div>
-    </nav>
-
-    <header class="hero-bg h-screen min-h-[600px] flex items-center justify-center text-white relative pt-16">
-        <div class="container mx-auto px-4 text-center">
-            <div class="inline-block bg-brand-red/90 px-3 py-1 rounded-full text-sm font-semibold mb-6 animate-bounce">
-    ✅ Великий вибір у наявності
-</div>
-            <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 leading-tight">
-                Надійні автозапчастини <br> для вашого авто
-            </h1>
-            <p class="text-lg md:text-xl text-slate-200 mb-10 max-w-2xl mx-auto font-light">
-                Оригінальні деталі та перевірені аналоги. Підбір по VIN-коду. <br> Якість, перевірена практикою.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#catalog" class="bg-brand-red hover:bg-red-700 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all shadow-lg hover:shadow-red-500/30 transform hover:-translate-y-1">
-                    Переглянути каталог
-                </a>
-                <a href="tel:+380963214788" class="bg-white/10 backdrop-blur-sm border border-white/30 hover:bg-white hover:text-brand-blue text-white px-8 py-4 rounded-lg font-bold text-lg transition-all">
-                    Зателефонувати
-                </a>
-            </div>
-        </div>
-        
-        <a href="#benefits" class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/50 hover:text-white transition-colors animate-bounce">
-            <i class="fa-solid fa-chevron-down text-3xl"></i>
-        </a>
-    </header>
-
-    <section id="benefits" class="py-20 bg-white">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-brand-blue mb-4">Чому обирають AutoStar?</h2>
-                <div class="h-1 w-20 bg-brand-red mx-auto rounded"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="p-6 bg-slate-50 rounded-xl hover:shadow-xl transition-shadow text-center group border border-slate-100">
-                    <div class="w-16 h-16 bg-blue-100 text-brand-accent rounded-full flex items-center justify-center text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-check-double"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">Якість гарантовано</h3>
-                    <p class="text-slate-600 text-sm">Тільки оригінальні запчастини та сертифіковані аналоги від перевірених брендів.</p>
-                </div>
-
-                <div class="p-6 bg-slate-50 rounded-xl hover:shadow-xl transition-shadow text-center group border border-slate-100">
-    <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform">
-        <i class="fa-solid fa-warehouse"></i>
+<body>
+  <div id="top"></div>
+  <div class="topline">
+    <div class="container topline-inner">
+      <div class="topline-left"><span><i class="dot"></i>AutoStar · автозапчастини</span><span>Стрий, Львівська область</span></div>
+      <div class="topline-right"><span>Потрібна деталь? Допоможемо підібрати</span><a href="tel:+380963214788">+38 (096) 321-47-88</a></div>
     </div>
-    <h3 class="text-xl font-bold mb-3">Власний склад</h3>
-    <p class="text-slate-600 text-sm">Більшість популярних запчастин є в наявності в магазині. Не чекайте — купуйте одразу.</p>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="AutoStar — на головну">
+        <span class="brand-mark">AS</span>
+        <span><span class="brand-name">Auto<span>Star</span></span><span class="brand-caption">Автозапчастини</span></span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Головна навігація">
+        <a href="#categories">Категорії</a>
+        <a href="#about">Чому AutoStar</a>
+        <a href="#how">Як замовити</a>
+        <a href="#faq">Питання</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+380963214788"><small>Зателефонуйте нам</small>+38 (096) 321-47-88</a>
+        <a class="btn btn-primary" href="#request">Підібрати запчастину</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Магазин автозапчастин · Стрий</div>
+          <h1 id="hero-title">Автозапчастини<br><span>у Стрию</span></h1>
+          <p class="hero-copy">AutoStar — магазин автозапчастин у Стрию. Допоможемо підібрати деталі за VIN-кодом, OEM-номером або назвою. Уточнюйте ціну, наявність і можливість замовлення безпосередньо в менеджера.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#request">Надіслати запит <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-light" href="tel:+380963214788"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> Зателефонувати</a>
+          </div>
+          <div class="hero-note">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Підбір за VIN та OEM</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Оригінал та аналоги</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Консультація менеджера</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stamp">Auto parts · Stryi</div>
+    </section>
+
+    <section class="quick-request-wrap" aria-label="Швидкий запит">
+      <div class="container">
+        <form class="quick-request" id="quick-form">
+          <div class="quick-title"><strong>Запит у месенджер</strong><span>AutoStar · магазин автозапчастин у Стрию</span></div>
+          <div class="field"><label for="quick-car">Автомобіль</label><input id="quick-car" name="car" placeholder="Марка, модель, рік, двигун" autocomplete="off"></div>
+          <div class="field"><label for="quick-code">VIN / OEM / потрібна деталь</label><input id="quick-code" name="code" placeholder="VIN або назва запчастини" autocomplete="off"></div>
+          <div class="field"><label for="quick-phone">Ваш номер телефону (необов’язково)</label><input id="quick-phone" name="phone" type="tel" placeholder="+380…" autocomplete="tel"></div>
+          <div class="messenger-actions">
+            <button class="btn btn-primary" type="button" data-send="telegram">Надіслати у Telegram</button>
+            <button class="btn btn-viber" type="button" data-send="viber">Надіслати у Viber</button>
+          </div>
+          <p class="messenger-status" id="messenger-status" role="status" aria-live="polite">Повідомлення відкриється у вибраному месенджері. Перед відправленням перевірте текст і натисніть «Надіслати».</p>
+        </form>
 </div>
-
-                <div class="p-6 bg-slate-50 rounded-xl hover:shadow-xl transition-shadow text-center group border border-slate-100">
-                    <div class="w-16 h-16 bg-blue-100 text-brand-accent rounded-full flex items-center justify-center text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-barcode"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">Підбір по VIN</h3>
-                    <p class="text-slate-600 text-sm">Безкоштовна професійна консультація та точний підбір запчастин по VIN-коду.</p>
-                </div>
-
-                <div class="p-6 bg-slate-50 rounded-xl hover:shadow-xl transition-shadow text-center group border border-slate-100">
-                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-tags"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">Чесні ціни</h3>
-                    <p class="text-slate-600 text-sm">Ми працюємо напряму з постачальниками, тому пропонуємо найкращі ціни на ринку.</p>
-                </div>
-            </div>
-        </div>
     </section>
 
-    <section id="catalog" class="py-20 bg-slate-50">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
-                <div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-brand-blue mb-2">Популярні товари</h2>
-                    <p class="text-slate-600">Найчастіше замовляють цього тижня</p>
-                </div>
-                <a href="#" class="text-brand-accent font-semibold hover:text-brand-blue flex items-center gap-2">
-                    Весь каталог <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-all overflow-hidden border border-slate-100 flex flex-col">
-                    <div class="relative h-48 bg-gray-200 overflow-hidden group">
-                        <img src="https://cdn.topersatzteile.de/thumb?id=7016376&lng=pt&ccf=94077979" alt="Амортизатор" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 bg-brand-red text-white text-xs font-bold px-2 py-1 rounded">ХІТ</span>
-                    </div>
-                    <div class="p-5 flex-grow flex flex-col">
-                        <div class="text-sm text-slate-500 mb-1">Підвіска</div>
-                        <h3 class="font-bold text-lg text-brand-blue mb-2 leading-tight">Амортизатор передній Renault Logan</h3>
-                        <div class="mt-auto pt-4 flex items-center justify-between">
-                            <span class="text-xl font-bold text-slate-800">1 950 ₴</span>
-                            <a href="https://t.me/autostar_manager" target="_blank" class="bg-slate-100 hover:bg-brand-accent hover:text-white text-brand-blue p-2 rounded-lg transition-colors">
-                                <i class="fa-solid fa-cart-shopping"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-all overflow-hidden border border-slate-100 flex flex-col">
-                    <div class="relative h-48 bg-gray-200 overflow-hidden group">
-                        <img src="https://picdn.trodo.com/media/m2_catalog_cache/1440x1440/_default_upload_bucket/Shell_Helix_Ultra_5W-30_4L_550046268.jpg" alt="Масло" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-5 flex-grow flex flex-col">
-                        <div class="text-sm text-slate-500 mb-1">ТО та Фільтри</div>
-                        <h3 class="font-bold text-lg text-brand-blue mb-2 leading-tight">Моторна олива 5W-30 Synthetic (5л)</h3>
-                        <div class="mt-auto pt-4 flex items-center justify-between">
-                            <span class="text-xl font-bold text-slate-800">1 800 ₴</span>
-                            <a href="https://t.me/autostar_manager" target="_blank" class="bg-slate-100 hover:bg-brand-accent hover:text-white text-brand-blue p-2 rounded-lg transition-colors">
-                                <i class="fa-solid fa-cart-shopping"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-all overflow-hidden border border-slate-100 flex flex-col">
-                    <div class="relative h-48 bg-gray-200 overflow-hidden group">
-                        <img src="https://hinzmotorsport.com/cdn/shop/files/408mm72v__60402.1677861801_f72376e1-12a4-43b4-b16c-fdce255ea2be.jpg" alt="Гальма" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-5 flex-grow flex flex-col">
-                        <div class="text-sm text-slate-500 mb-1">Гальмівна система</div>
-                        <h3 class="font-bold text-lg text-brand-blue mb-2 leading-tight">Колодки гальмівні VW Golf VII</h3>
-                        <div class="mt-auto pt-4 flex items-center justify-between">
-                            <span class="text-xl font-bold text-slate-800">950 ₴</span>
-                            <a href="https://t.me/autostar_manager" target="_blank" class="bg-slate-100 hover:bg-brand-accent hover:text-white text-brand-blue p-2 rounded-lg transition-colors">
-                                <i class="fa-solid fa-cart-shopping"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-all overflow-hidden border border-slate-100 flex flex-col">
-                    <div class="relative h-48 bg-gray-200 overflow-hidden group">
-                        <img src="https://image.made-in-china.com/2f0j00ivjhSHtPbBzL/Motorcycle-spare-parts-spark-plug-Auto-Ignition-System-Ignition-Plug-Regular-Spark-Plug.jpg?auto=format&fit=crop&w=500&q=80" alt="Свічки" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-5 flex-grow flex flex-col">
-                        <div class="text-sm text-slate-500 mb-1">Електрика</div>
-                        <h3 class="font-bold text-lg text-brand-blue mb-2 leading-tight">Комплект свічок запалювання (4 шт)</h3>
-                        <div class="mt-auto pt-4 flex items-center justify-between">
-                            <span class="text-xl font-bold text-slate-800">680 ₴</span>
-                            <a href="https://t.me/autostar_manager" target="_blank" class="bg-slate-100 hover:bg-brand-accent hover:text-white text-brand-blue p-2 rounded-lg transition-colors">
-                                <i class="fa-solid fa-cart-shopping"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="mt-12 text-center bg-blue-50 p-8 rounded-xl border border-blue-100">
-                <h3 class="text-xl font-bold text-brand-blue mb-2">Не знайшли потрібну деталь?</h3>
-                <p class="text-slate-600 mb-6">Напишіть нам VIN-код вашого авто, і ми підберемо все необхідне за 15 хвилин.</p>
-                <a href="https://viber.click/380671234567" class="inline-flex items-center gap-2 bg-[#7360f2] hover:bg-[#5e4ee6] text-white px-6 py-3 rounded-lg font-bold transition-colors">
-                    <i class="fa-brands fa-viber text-xl"></i> Написати у Viber
-                </a>
-            </div>
+    <section class="section section-soft" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Що можна підібрати</div>
+          <h2>Автозапчастини для легкових авто у Стрию</h2>
+          <p>У AutoStar можна звернутися щодо деталей двигуна, підвіски, гальм, фільтрів, мастил, електрики, освітлення та автоаксесуарів. Наявність і терміни постачання уточнюйте перед замовленням.</p>
         </div>
+        <div class="category-grid">
+          <a class="category-card" href="#request" data-category="Двигун та система охолодження"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h2l2-3h7l2 3h3a2 2 0 0 1 2 2v5h-3l-2 2H8l-2-2H4z"/><path d="M9 7V4h5v3M2 12v3M22 12v3M10 12h4"/></svg></span><span class="category-text"><h3>Двигун та охолодження</h3><p>Деталі двигуна, ремені, помпи, термостати та компоненти охолодження.</p></span><span class="category-arrow">↗</span></a>
+          <a class="category-card" href="#request" data-category="Підвіска та рульове управління"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3m0 14v3M7 5l10 14M17 5 7 19M5 12h14"/><circle cx="12" cy="12" r="3"/></svg></span><span class="category-text"><h3>Підвіска та кермування</h3><p>Амортизатори, важелі, сайлентблоки, опори, тяги та наконечники.</p></span><span class="category-arrow">↗</span></a>
+          <a class="category-card" href="#request" data-category="Гальмівна система"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6"/></svg></span><span class="category-text"><h3>Гальмівна система</h3><p>Диски, колодки, супорти, датчики та гальмівна гідравліка.</p></span><span class="category-arrow">↗</span></a>
+          <a class="category-card" href="#request" data-category="ТО, мастила та фільтри"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v4l2 2v11H5V9l2-2z"/><path d="M7 7h10M9 12h6M9 16h6"/></svg></span><span class="category-text"><h3>ТО, мастила та фільтри</h3><p>Моторні оливи, фільтри, технічні рідини та витратні матеріали.</p></span><span class="category-arrow">↗</span></a>
+          <a class="category-card" href="#request" data-category="Електрика та запалювання"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg></span><span class="category-text"><h3>Електрика та запалювання</h3><p>Акумулятори, стартери, генератори, свічки та електронні компоненти.</p></span><span class="category-arrow">↗</span></a>
+          <a class="category-card" href="#request" data-category="Кузов та освітлення"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18l-2-6H5zM5 14l-1 4h16l-1-4M7 18v2m10-2v2"/><circle cx="7" cy="14" r="1"/><circle cx="17" cy="14" r="1"/></svg></span><span class="category-text"><h3>Кузов та освітлення</h3><p>Елементи кузова, дзеркала, фари, ліхтарі та зовнішні компоненти.</p></span><span class="category-arrow">↗</span></a>
+        </div>
+        <p class="category-note">Також можна уточнити наявність автохімії, шин, двірників, автомобільних килимків, чохлів, дефлекторів та інших автоаксесуарів у магазині AutoStar в Стрию.</p>
+      </div>
     </section>
 
-    <section id="contacts" class="py-20 bg-white border-t border-slate-100">
-        <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-brand-blue mb-6">Контакти</h2>
-                    <p class="text-slate-600 mb-8 text-lg">Завітайте до нашого магазину у Стрию або зателефонуйте нам для консультації.</p>
-
-                    <ul class="space-y-6">
-                        <li class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-brand-red text-xl shrink-0">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brand-blue">Адреса</h4>
-                                <p class="text-slate-600">Львівська обл., м. Стрий, <br> вулиця Олесницького, 9 </p>
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-brand-red text-xl shrink-0">
-                                <i class="fa-solid fa-phone"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brand-blue">Телефони</h4>
-                                <a href="tel:+380963214788" class="block text-slate-600 hover:text-brand-accent transition-colors">+38 (096) 321-47-88</a>
-                               
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-brand-red text-xl shrink-0">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brand-blue">Email</h4>
-                                <a href="mailto:igor_autostar@ukr.net" class="text-slate-600 hover:text-brand-accent transition-colors">igor_autostar@ukr.net</a>
-                            </div>
-                        </li>
-                    </ul>
-
-                    <div class="mt-8 flex gap-4">
-                        <a href="#" class="w-10 h-10 rounded-full bg-[#0088cc] text-white flex items-center justify-center hover:scale-110 transition-transform"><i class="fa-brands fa-telegram"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-[#7360f2] text-white flex items-center justify-center hover:scale-110 transition-transform"><i class="fa-brands fa-viber"></i></a>
-                        <a href="https://www.instagram.com/autostar.st" class="w-10 h-10 rounded-full bg-[#E1306C] text-white flex items-center justify-center hover:scale-110 transition-transform"><i class="fa-brands fa-instagram"></i></a>
-                    </div>
-                </div>
-
-                <div class="h-[400px] bg-slate-200 rounded-xl overflow-hidden shadow-lg border border-slate-200 relative">
-    <iframe 
-        class="w-full h-full border-0" 
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1454.5537090884316!2d23.845815421300863!3d49.25827438005704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473a6a1d692ae967%3A0xabc68ed4324ac5c8!2sAutoStar!5e1!3m2!1suk!2spt!4v1770126279925!5m2!1suk!2spt" 
-        allowfullscreen="" 
-        loading="lazy" 
-        referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
-</div>
-            </div>
+    <section class="section" id="about">
+      <div class="container why-grid">
+        <div class="why-visual" role="img" aria-label="Автомобільна майстерня та обладнання"><div class="visual-label"><strong>Правильна деталь — з першого підбору</strong><span>AutoStar / Stryi</span></div></div>
+        <div>
+          <div class="section-kicker">Ваш помічник у підборі</div>
+          <h2>Не просто продати деталь. Допомогти підібрати правильну.</h2>
+          <p style="color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:0">У різних комплектацій одного автомобіля можуть відрізнятися запчастини. Тому перед замовленням важливо звірити VIN, OEM-номер або параметри деталі.</p>
+          <div class="benefit-list">
+            <div class="benefit"><span class="benefit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><div><h3>Підбір за VIN та OEM</h3><p>Використовуємо дані автомобіля та номер деталі, щоб звірити сумісність перед замовленням.</p></div></div>
+            <div class="benefit"><span class="benefit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><div><h3>Оригінальні деталі та аналоги</h3><p>Можна підібрати варіант відповідно до вашого запиту та бюджету.</p></div></div>
+            <div class="benefit"><span class="benefit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><div><h3>Пояснимо наявність і терміни</h3><p>Уточнимо доступність позиції, вартість та можливий спосіб отримання до оформлення замовлення.</p></div></div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <footer class="bg-brand-blue text-slate-400 py-10 mt-auto">
-        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="text-center md:text-left">
-                <span class="text-xl font-heading font-bold text-white tracking-tight block mb-2">Auto<span class="text-brand-red">Star</span></span>
-                <p class="text-sm">© 2026 Всі права захищено.</p>
-            </div>
-            
-            <div class="flex gap-6 text-sm">
-                <a href="#" class="hover:text-white transition-colors">Політика конфіденційності</a>
-                <a href="#" class="hover:text-white transition-colors">Доставка та оплата</a>
-            </div>
+    <section class="section section-soft" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Все просто</div>
+          <h2>Як замовити запчастину</h2>
+          <p>Щоб швидше отримати точну відповідь, підготуйте VIN-код автомобіля або номер потрібної деталі.</p>
         </div>
-    </footer>
+        <div class="process">
+          <article class="process-card"><div class="process-number">01</div><h3>Надішліть дані</h3><p>Вкажіть марку, модель, рік випуску та VIN або OEM-номер. Додайте фото деталі, якщо маєте.</p></article>
+          <article class="process-card"><div class="process-number">02</div><h3>Уточнимо підбір</h3><p>Менеджер перевірить сумісність, доступні варіанти, вартість і терміни постачання.</p></article>
+          <article class="process-card"><div class="process-number">03</div><h3>Погодимо замовлення</h3><p>Після узгодження ціни та умов домовимося про оплату й отримання запчастини.</p></article>
+        </div>
+      </div>
+    </section>
 
-    <a href="tel:+380963214788" class="pulse-btn fixed bottom-6 right-6 w-16 h-16 bg-brand-accent text-white rounded-full flex items-center justify-center shadow-xl hover:bg-blue-700 transition-colors z-40 md:hidden">
-        <i class="fa-solid fa-phone text-2xl"></i>
-    </a>
+    <section class="section" id="request">
+      <div class="container">
+        <div class="request-band">
+          <div class="request-band-inner">
+            <div class="section-kicker">Підбір у Стрию</div>
+            <h2>Не знаєте точну назву деталі?</h2>
+            <p>Надішліть марку й модель авто, VIN або OEM-номер. Менеджер AutoStar допоможе уточнити потрібну запчастину, ціну та наявність.</p>
+            <a class="btn btn-primary" href="#quick-form">Заповнити запит</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <a href="#" class="hidden md:flex fixed bottom-6 right-6 w-12 h-12 bg-slate-800 text-white rounded-full items-center justify-center shadow-lg hover:bg-brand-red transition-colors z-40 opacity-50 hover:opacity-100">
-        <i class="fa-solid fa-arrow-up"></i>
-    </a>
 
-    <script>
-        // Проста логіка для мобільного меню
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const icon = menuBtn.querySelector('i');
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Питання покупців</div>
+          <h2>Часті питання про автозапчастини в Стрию</h2>
+          <p>Коротко про підбір і замовлення деталей у магазині AutoStar.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>Чи можна підібрати запчастину за VIN-кодом?</summary><p>Так. Надішліть VIN-код, марку й модель автомобіля — менеджер допоможе перевірити потрібну деталь та її сумісність.</p></details>
+          <details><summary>Що робити, якщо не знаю OEM-номер?</summary><p>Напишіть назву деталі або опишіть проблему. За можливості додайте фото старої запчастини та дані автомобіля.</p></details>
+          <details><summary>Чи можна замовити деталь, якої немає в магазині?</summary><p>Уточніть потрібну позицію у менеджера AutoStar. Можливість замовлення, ціну та орієнтовний термін постачання повідомлять після перевірки.</p></details>
+          <details><summary>Де знаходиться магазин AutoStar?</summary><p>Магазин автозапчастин AutoStar знаходиться за адресою: м. Стрий, вул. Олесницького, 9, Львівська область, 82400.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft" id="contacts">
+      <div class="container contacts-grid">
+        <div>
+          <div class="section-kicker">Завітайте або зв’яжіться</div>
+          <h2>Де купити автозапчастини у Стрию</h2>
+          <p style="color:var(--muted);font-size:14px;line-height:1.75">Завітайте до магазину AutoStar за адресою вул. Олесницького, 9 у Стрию або зателефонуйте, щоб уточнити підбір, ціну та наявність потрібної автозапчастини.</p>
+          <div class="contact-items">
+            <div class="contact-item"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Адреса магазину</small><address>Львівська область, м. Стрий,<br>вулиця Олесницького, 9, 82400</address></div></div>
+            <div class="contact-item"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg></span><div><small>Телефон</small><a href="tel:+380963214788">+38 (096) 321-47-88</a></div></div>
+            <div class="contact-item"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><path d="m9 9 2 2 4-4"/></svg></span><div><small>Маршрут до магазину</small><a href="https://www.google.com/maps/dir/?api=1&destination=AutoStar%2C%20вулиця%20Олесницького%2C%209%2C%20Стрий" target="_blank" rel="noopener">Прокласти маршрут у Google Maps</a></div></div>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <iframe title="Розташування магазину AutoStar у Стрию" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1454.5537090884316!2d23.845815421300863!3d49.25827438005704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473a6a1d692ae967%3A0xabc68ed4324ac5c8!2sAutoStar!5e1!3m2!1suk!2spt!4v1770126279925!5m2!1suk!2spt" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        function toggleMenu() {
-            mobileMenu.classList.toggle('hidden');
-            // Зміна іконки
-            if (mobileMenu.classList.contains('hidden')) {
-                icon.classList.remove('fa-xmark');
-                icon.classList.add('fa-bars');
-            } else {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-xmark');
-            }
+  <footer>
+    <div class="container footer-inner">
+      <div><div class="footer-brand">Auto<span>Star</span></div><div class="footer-copy">© <span id="year">2026</span> AutoStar. Усі права захищено.</div></div>
+      <div class="footer-note">Автозапчастини · Стрий, Україна</div>
+    </div>
+  </footer>
+
+  <a class="mobile-call" href="tel:+380963214788" aria-label="Зателефонувати в AutoStar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg></a>
+
+  <script src="./messenger-config.js"></script>
+  <script>
+    (function () {
+      const nav = document.getElementById('site-nav');
+      const menuToggle = document.getElementById('menu-toggle');
+      const closeMenu = () => {
+        nav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Відкрити меню');
+        document.body.classList.remove('menu-open');
+      };
+      menuToggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Закрити меню' : 'Відкрити меню');
+        document.body.classList.toggle('menu-open', isOpen);
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      window.addEventListener('resize', () => { if (window.innerWidth > 700) closeMenu(); });
+
+      const form = document.getElementById('quick-form');
+      const status = document.getElementById('messenger-status');
+      const cfg = window.AUTOSTAR_CONTACTS || {};
+      const buttons = document.querySelectorAll('[data-send]');
+      const phoneNumber = String(cfg.phoneNumber || '').replace(/\D/g, '');
+      const hasPhone = /^380\d{9}$/.test(phoneNumber);
+      const hasTelegram = hasPhone;
+      const hasViber = hasPhone;
+      buttons.forEach(button => { button.hidden = !(button.dataset.send === 'telegram' ? hasTelegram : hasViber); });
+      if (!hasPhone) {
+        status.textContent = 'Контактний номер ще не налаштований. Зверніться до AutoStar телефоном.';
+      }
+
+      function makeMessage() {
+        const data = new FormData(form);
+        const car = String(data.get('car') || '').trim();
+        const code = String(data.get('code') || '').trim();
+        const phone = String(data.get('phone') || '').trim();
+        return [
+          'Доброго дня! Хочу підібрати автозапчастину в AutoStar (Стрий).',
+          '',
+          'Автомобіль: ' + (car || 'не вказано'),
+          'VIN / OEM / потрібна деталь: ' + (code || 'не вказано'),
+          'Мій телефон: ' + (phone || 'не вказано'),
+          '',
+          'Джерело: сайт AutoStar — https://lex794.github.io/autostar/'
+        ].join('\n');
+      }
+
+      buttons.forEach(button => button.addEventListener('click', () => {
+        const message = makeMessage();
+        const data = new FormData(form);
+        const car = String(data.get('car') || '').trim();
+        const code = String(data.get('code') || '').trim();
+        if (!car && !code) {
+          status.textContent = 'Вкажіть автомобіль або VIN / OEM / назву потрібної деталі — тоді підготуємо повідомлення.';
+          document.getElementById('quick-car').focus();
+          return;
         }
+        const messenger = button.dataset.send;
+        if (!hasPhone) {
+          status.textContent = 'Не вдалося визначити номер магазину. Зателефонуйте: +38 (096) 321-47-88.';
+          return;
+        }
+        if (messenger === 'telegram') {
+          // Telegram phone-number deep link. The account must allow discovery by phone number.
+          const link = 'https://t.me/+' + phoneNumber + '?text=' + encodeURIComponent(message);
+          window.location.href = link;
+        } else {
+          // Viber Business click-to-chat link, with a pre-filled draft for the customer.
+          const link = 'https://viber.me/' + phoneNumber + '?draft=' + encodeURIComponent(message);
+          window.location.href = link;
+        }
+      }));
 
-        menuBtn.addEventListener('click', toggleMenu);
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const preferred = hasTelegram ? document.querySelector('[data-send=\"telegram\"]') : (hasViber ? document.querySelector('[data-send=\"viber\"]') : null);
+        if (preferred) preferred.click();
+        else status.textContent = 'Не вдалося відкрити месенджер. Зателефонуйте: +38 (096) 321-47-88.';
+      });
 
-        // Плавна поява фону навбару при скролі
-        window.addEventListener('scroll', function() {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('shadow-md');
-                navbar.classList.replace('py-4', 'py-2');
-            } else {
-                navbar.classList.remove('shadow-md');
-                navbar.classList.replace('py-2', 'py-4');
-            }
+      document.querySelectorAll('[data-category]').forEach(card => {
+        card.addEventListener('click', () => {
+          const quickCode = document.getElementById('quick-code');
+          quickCode.value = card.getAttribute('data-category');
         });
-    </script>
+      });
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+    })();
+  </script>
 </body>
 </html>

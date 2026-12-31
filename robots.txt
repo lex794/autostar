@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lex794.github.io/autostar/sitemap.xml
+Sitemap: https://autostar.v.ua/sitemap.xml

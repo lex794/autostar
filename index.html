@@ -1,551 +1,1064 @@
 <!doctype html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101722">
-  <title>AutoStar — магазин автозапчастин у Стрию | Підбір за VIN</title>
-  <meta name="description" content="AutoStar — магазин автозапчастин у Стрию, вул. Олесницького, 9. Підбір за VIN та OEM, оливи, фільтри, гальма, ходова й автоаксесуари. Замовлення у Viber або Telegram.">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="author" content="AutoStar">
-  <meta name="geo.region" content="UA-46">
-  <meta name="geo.placename" content="Стрий, Львівська область">
-  <link rel="canonical" href="https://lex794.github.io/autostar/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="uk_UA">
-  <meta property="og:url" content="https://lex794.github.io/autostar/">
-  <meta property="og:site_name" content="AutoStar">
-  <meta property="og:title" content="AutoStar — автозапчастини у Стрию">
-  <meta property="og:description" content="Магазин автозапчастин у Стрию. Підбір за VIN та OEM. Запитайте ціну й наявність у Viber або Telegram.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AutoStar — автозапчастини у Стрию">
-  <meta name="twitter:description" content="Підбір автозапчастин за VIN та OEM у Стрию. Звертайтеся до AutoStar.">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AutoPartsStore",
-    "name": "AutoStar",
-    "description": "Магазин автозапчастин у Стрию. Підбір деталей за VIN-кодом, OEM-номером або назвою запчастини.",
-    "url": "https://lex794.github.io/autostar/",
-    "telephone": "+380992909950",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "вулиця Олесницького, 9",
-      "addressLocality": "Стрий",
-      "addressRegion": "Львівська область",
-      "postalCode": "82400",
-      "addressCountry": "UA"
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "Стрий"
-    },
-    "knowsAbout": [
-      "автозапчастини",
-      "підбір автозапчастин за VIN",
-      "підбір автозапчастин за OEM",
-      "автомобільні фільтри",
-      "моторні оливи",
-      "гальмівні колодки",
-      "деталі підвіски",
-      "деталі двигуна",
-      "автоаксесуари"
-    ]
-  }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #101722;
-      --ink-2: #172231;
-      --muted: #647184;
-      --line: #e5e9ef;
-      --paper: #f5f7fa;
-      --white: #fff;
-      --red: #e7473f;
-      --red-dark: #c9342e;
-      --blue: #2e6ee8;
-      --green: #2f9b72;
-      --radius: 18px;
-      --shadow: 0 18px 50px rgba(16, 23, 34, .10);
-      --max: 1180px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body { margin: 0; color: var(--ink); background: var(--white); font-family: "DM Sans", sans-serif; -webkit-font-smoothing: antialiased; }
-    body.menu-open { overflow: hidden; }
-    a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    img { max-width: 100%; }
-    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
-    .topline { background: #0c121b; color: #b6c0cd; font-size: 12px; letter-spacing: .02em; }
-    .topline-inner { min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .topline-left, .topline-right { display: flex; align-items: center; gap: 18px; }
-    .topline a { color: #fff; transition: color .2s ease; }
-    .topline a:hover { color: #ff817a; }
-    .dot { width: 6px; height: 6px; border-radius: 50%; background: #64c99a; display: inline-block; margin-right: 7px; }
-    .site-header { position: sticky; z-index: 20; top: 0; background: rgba(255,255,255,.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(16,23,34,.07); }
-    .header-inner { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; color: #fff; background: var(--red); border-radius: 12px 12px 12px 4px; font-family: Manrope, sans-serif; font-size: 17px; font-weight: 800; letter-spacing: -.08em; box-shadow: 0 7px 16px rgba(231,71,63,.22); }
-    .brand-name { font: 800 21px/1 Manrope, sans-serif; letter-spacing: -.065em; }
-    .brand-name span { color: var(--red); }
-    .brand-caption { display: block; margin-top: 4px; color: #8893a2; font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-    .nav { display: flex; align-items: center; gap: 31px; margin-left: auto; }
-    .nav a { color: #465365; font-size: 13px; font-weight: 700; transition: color .2s ease; }
-    .nav a:hover { color: var(--red); }
-    .header-actions { display: flex; align-items: center; gap: 14px; }
-    .header-phone { font-size: 13px; font-weight: 800; white-space: nowrap; }
-    .header-phone small { display: block; margin-bottom: 3px; color: #929cab; font-size: 10px; font-weight: 600; }
-    .btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border: 0; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 800; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { color: #fff; background: var(--red); box-shadow: 0 9px 22px rgba(231,71,63,.22); }
-    .btn-primary:hover { background: var(--red-dark); box-shadow: 0 12px 28px rgba(231,71,63,.29); }
-    .btn-dark { color: #fff; background: var(--ink); }
-    .btn-dark:hover { background: #263447; }
-    .btn-light { color: var(--ink); background: #fff; border: 1px solid var(--line); }
-    .btn-light:hover { background: #f8fafc; }
-    .btn svg { width: 17px; height: 17px; }
-    .menu-toggle { display: none; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: #fff; cursor: pointer; }
-    .menu-toggle svg { width: 21px; height: 21px; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Автозапчастини у Стрию | AutoStar, підбір за VIN-кодом</title>
+<meta name="description" content="AutoStar, магазин автозапчастин у Стрию, вул. Олесницького, 9. Підбір за VIN: двигун, гальма, підвіска, електрика, фільтри й оливи. Telegram, Viber, телефон.">
+<meta name="theme-color" content="#24282c">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="geo.region" content="UA-46">
+<meta name="geo.placename" content="Стрий, Львівська область">
+<link rel="canonical" href="https://lex794.github.io/autostar/">
 
-    .hero { position: relative; overflow: hidden; min-height: 600px; display: flex; align-items: center; color: #fff; background: #101722; isolation: isolate; }
-    .hero::before { content: ""; position: absolute; z-index: -2; inset: 0; background: url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=2200&q=85") center 48% / cover no-repeat; transform: scale(1.015); }
-    .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(10,16,25,.96) 0%, rgba(10,16,25,.88) 43%, rgba(10,16,25,.42) 100%), linear-gradient(0deg, rgba(10,16,25,.3), transparent 40%); }
-    .hero-content { max-width: 720px; padding: 88px 0 150px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: #ff9a94; font-size: 11px; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--red); }
-    h1, h2, h3, p { margin-top: 0; }
-    h1 { max-width: 700px; margin: 22px 0 20px; font: 800 clamp(42px, 6vw, 72px)/1.04 Manrope, sans-serif; letter-spacing: -.045em; }
-    h1 span { color: #ff7068; }
-    .hero-copy { max-width: 545px; margin-bottom: 30px; color: #c1cad5; font-size: 17px; line-height: 1.75; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero-actions .btn { min-height: 54px; padding-inline: 23px; }
-    .hero-note { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 30px; color: #aeb8c5; font-size: 12px; font-weight: 600; }
-    .hero-note span { display: inline-flex; align-items: center; gap: 8px; }
-    .hero-note svg { width: 15px; height: 15px; color: #77d2a6; }
-    .hero-stamp { position: absolute; right: max(4.5vw, calc((100vw - var(--max))/2)); bottom: 112px; display: flex; align-items: center; gap: 13px; color: rgba(255,255,255,.7); font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; writing-mode: vertical-rl; }
-    .hero-stamp::before { content: ""; width: 1px; height: 56px; background: rgba(255,255,255,.4); }
+<!-- Прев’ю посилання у Viber, Telegram, Facebook. Файл og.jpg лежить поруч з index.html -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="AutoStar">
+<meta property="og:url" content="https://lex794.github.io/autostar/">
+<meta property="og:title" content="AutoStar, автозапчастини у Стрию">
+<meta property="og:description" content="Надішліть VIN, і ми підберемо деталь, яка підійде з першого разу. Вул. Олесницького, 9.">
+<meta property="og:image" content="https://lex794.github.io/autostar/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Гальмівний диск із червоним супортом і напис AutoStar">
+<meta name="twitter:card" content="summary_large_image">
 
-    .quick-request-wrap { position: relative; z-index: 2; margin-top: -66px; }
-    .quick-request { display: grid; grid-template-columns: 1.1fr 1.35fr 1.05fr auto; align-items: end; gap: 15px; padding: 23px; background: #fff; border: 1px solid rgba(16,23,34,.06); border-radius: 16px; box-shadow: var(--shadow); }
-    .quick-title { align-self: center; padding: 0 10px 0 2px; }
-    .quick-title strong { display: block; margin-bottom: 5px; font: 800 19px/1.2 Manrope, sans-serif; letter-spacing: -.04em; }
-    .quick-title span { color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .field label { display: block; margin-bottom: 8px; color: #526074; font-size: 11px; font-weight: 800; }
-    .field input { width: 100%; height: 48px; padding: 0 13px; color: var(--ink); background: #f7f8fa; border: 1px solid #e8ebf0; border-radius: 8px; outline: none; font-size: 13px; transition: border .2s, box-shadow .2s, background .2s; }
-    .field input:focus { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(46,110,232,.10); }
-    .quick-request .btn { height: 48px; min-height: 48px; white-space: nowrap; }
-    .form-note { margin: 10px 4px 0; color: #8994a3; font-size: 10px; line-height: 1.45; }
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoPartsStore",
+  "name": "AutoStar",
+  "description": "Магазин автозапчастин у Стрию. Підбір деталей за VIN-кодом, продаж у магазині та відправлення.",
+  "url": "https://lex794.github.io/autostar/",
+  "image": "https://lex794.github.io/autostar/og.jpg",
+  "telephone": "+380992909950",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "вулиця Олесницького, 9",
+    "addressLocality": "Стрий",
+    "addressRegion": "Львівська область",
+    "postalCode": "82400",
+    "addressCountry": "UA"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 49.2582744, "longitude": 23.8479652 },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=AutoStar&query_place_id=ChIJZ-kqaR1qOkcRyMVKMtSOxqs",
+  "areaServed": { "@type": "City", "name": "Стрий" },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "15:00" }
+  ]
+}
+</script>
 
-    .section { padding: 104px 0; }
-    .section-soft { background: var(--paper); }
-    .section-head { max-width: 610px; margin-bottom: 42px; }
-    .section-kicker { margin-bottom: 13px; color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
-    h2 { margin-bottom: 14px; font: 800 clamp(30px, 4vw, 43px)/1.12 Manrope, sans-serif; letter-spacing: -.055em; }
-    .section-head p { margin-bottom: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
-    .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .category-card { position: relative; min-height: 188px; display: flex; align-items: flex-start; gap: 20px; padding: 27px; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 15px; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
-    .category-card:hover { transform: translateY(-4px); border-color: #f0aaa6; box-shadow: 0 16px 34px rgba(16,23,34,.07); }
-    .category-icon { width: 52px; height: 52px; flex: 0 0 52px; display: grid; place-items: center; color: var(--red); background: #fff0ef; border-radius: 14px; }
-    .category-icon svg { width: 25px; height: 25px; stroke-width: 1.7; }
-    .category-text { position: relative; z-index: 1; }
-    .category-text h3 { margin: 3px 0 8px; font: 800 17px/1.3 Manrope, sans-serif; letter-spacing: -.035em; }
-    .category-text p { max-width: 245px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
-    .category-arrow { position: absolute; right: 23px; bottom: 22px; color: #b2bbc6; font-size: 20px; transition: color .2s, transform .2s; }
-    .category-card:hover .category-arrow { color: var(--red); transform: translateX(4px); }
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2324282c'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='20'%20fill='none'%20stroke='%23b6bec6'%20stroke-width='9'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='5'%20fill='%23b6bec6'/%3E%3Cpath%20d='M32%2012a20%2020%200%200%201%2020%2020'%20fill='none'%20stroke='%23ff4a63'%20stroke-width='13'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource/fira-sans-extra-condensed@6.0.2/files/fira-sans-extra-condensed-cyrillic-800-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource/fira-sans@6.0.2/files/fira-sans-cyrillic-400-normal.woff2">
+<script>document.documentElement.classList.add('js')</script>
 
-    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
-    .why-visual { position: relative; min-height: 445px; overflow: hidden; background: #162333; border-radius: 18px; }
-    .why-visual::before { content: ""; position: absolute; inset: 0; background: url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1100&q=85") center / cover no-repeat; opacity: .8; }
-    .why-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,16,25,.78), transparent 70%); }
-    .visual-label { position: absolute; z-index: 1; right: 22px; bottom: 22px; left: 22px; display: flex; align-items: center; justify-content: space-between; gap: 15px; color: #fff; }
-    .visual-label strong { max-width: 240px; font: 800 21px/1.25 Manrope, sans-serif; letter-spacing: -.04em; }
-    .visual-label span { color: #c3ccd7; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    .benefit-list { display: grid; gap: 23px; margin-top: 30px; }
-    .benefit { display: flex; gap: 16px; }
-    .benefit-check { width: 35px; height: 35px; flex: 0 0 35px; display: grid; place-items: center; color: var(--green); background: #eaf7f1; border-radius: 50%; }
-    .benefit-check svg { width: 17px; height: 17px; }
-    .benefit h3 { margin: 1px 0 5px; font: 800 15px/1.35 Manrope, sans-serif; }
-    .benefit p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+<style>
+/* ---------- Шрифти ---------- */
+@font-face { font-family: "Fira Sans"; font-weight: 400; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource/fira-sans@6.0.2/files/fira-sans-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+2116 }
+@font-face { font-family: "Fira Sans"; font-weight: 400; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource/fira-sans@6.0.2/files/fira-sans-latin-400-normal.woff2) format("woff2"); unicode-range: U+0-FF, U+2000-206F, U+20AC, U+2122 }
+@font-face { font-family: "Fira Sans"; font-weight: 600; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource/fira-sans@6.0.2/files/fira-sans-cyrillic-600-normal.woff2) format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+2116 }
+@font-face { font-family: "Fira Sans"; font-weight: 600; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource/fira-sans@6.0.2/files/fira-sans-latin-600-normal.woff2) format("woff2"); unicode-range: U+0-FF, U+2000-206F, U+20AC, U+2122 }
+@font-face { font-family: "Fira Sans Extra Condensed"; font-weight: 800; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource/fira-sans-extra-condensed@6.0.2/files/fira-sans-extra-condensed-cyrillic-800-normal.woff2) format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+2116 }
+@font-face { font-family: "Fira Sans Extra Condensed"; font-weight: 800; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource/fira-sans-extra-condensed@6.0.2/files/fira-sans-extra-condensed-latin-800-normal.woff2) format("woff2"); unicode-range: U+0-FF, U+2000-206F, U+20AC, U+2122 }
+/* Поки шрифт вантажиться, стоїть звичайний, звужений до тієї самої ширини: текст не стрибає */
+@font-face { font-family: "Condensed Fallback"; font-weight: 800; size-adjust: 78%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Arial"), local("Roboto") }
 
-    .process { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; }
-    .process-card { position: relative; padding: 30px 28px; background: #fff; border: 1px solid var(--line); border-radius: 15px; }
-    .process-number { width: 43px; height: 43px; display: grid; place-items: center; margin-bottom: 25px; color: #fff; background: var(--ink); border-radius: 12px; font: 800 15px Manrope, sans-serif; }
-    .process-card h3 { margin-bottom: 9px; font: 800 18px Manrope, sans-serif; letter-spacing: -.04em; }
-    .process-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
-    .process-card:not(:last-child)::after { content: ""; position: absolute; top: 51px; right: -23px; width: 24px; height: 1px; background: #cbd3dd; }
+/* ---------- Кольори та розміри ----------
+   Графіт і червоний неон узяті з логотипа AutoStar.
+   Щоб змінити акцент на всьому сайті, досить змінити --neon і --fill:
+   світіння, лінії, кнопки й супорт 3D-диска візьмуть новий колір самі.
+   Червоними лишаться малюнок диска для слабких телефонів і og.jpg. */
+:root {
+  --neon: #ff4a63;    /* світіння, лінії, активні деталі */
+  --fill: #d41f3b;    /* заливка кнопок під білий текст */
+  --glow: color-mix(in srgb, var(--neon) 72%, transparent);
+  --glow-2: color-mix(in srgb, var(--neon) 42%, transparent);
+  --wall: #24282c;    /* фон, зерно на ньому задано в body */
+  --deep: #1b1e21;
+  --iron: #30363b;
+  --edge: #4a5259;
+  --steel: #b6bec6;   /* другорядний текст */
+  --light: #f3f5f6;
+  --plate: #dce1e5;   /* табличка з формою VIN */
+  --ink: #1d2124;
+  --bar: 68px;
+  --vh: 1vh;          /* старі браузери не знають svh */
+  --pad: max(20px, env(safe-area-inset-left));
+  --side: max(var(--pad), (100vw - 1296px) / 2);   /* ліва межа однакова в усіх розділах */
+  --gap: 76px;
+  --display: "Fira Sans Extra Condensed", "Condensed Fallback", "Arial Narrow", sans-serif;
+  --text: "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@supports (height: 1svh) { :root { --vh: 1svh } }
+@media (min-width: 900px) { :root { --bar: 84px; --pad: max(40px, 5vw, env(safe-area-inset-left)); --gap: 128px } }
 
-    .request-band { position: relative; overflow: hidden; padding: 62px; color: #fff; background: var(--ink); border-radius: 18px; }
-    .request-band::after { content: "AS"; position: absolute; top: -65px; right: 25px; color: rgba(255,255,255,.035); font: 800 250px/1 Manrope, sans-serif; letter-spacing: -.1em; pointer-events: none; }
-    .request-band-inner { position: relative; z-index: 1; max-width: 680px; }
-    .request-band .section-kicker { color: #ff817a; }
-    .request-band h2 { max-width: 620px; margin-bottom: 13px; }
-    .request-band p { max-width: 570px; margin-bottom: 24px; color: #b8c2ce; font-size: 14px; line-height: 1.7; }
+* { box-sizing: border-box }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 12px); background: var(--deep); -webkit-text-size-adjust: 100% }
+body {
+  margin: 0; color: var(--light); font: 400 17px/1.55 var(--text); overflow-x: clip;
+  background: var(--wall) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.1 0 0 0 .091 .1 0 0 0 .107 .1 0 0 0 .122 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0 }
+p { text-wrap: pretty }
+ul, ol { list-style: none }
+a { color: inherit }
+svg { display: block }
+:focus-visible { outline: 3px solid var(--neon); outline-offset: 3px }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.wrap { padding: 0 var(--side) }
+.w { display: inline-block; white-space: nowrap }
+h2 { font: 800 clamp(46px, 6.6vw, 92px)/.95 var(--display) }
+h3 { font: 800 clamp(25px, 2.5vw, 34px)/1.05 var(--display) }
+.sub { max-width: 58ch; margin-top: 14px; color: var(--steel) }
 
-    .contacts-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: stretch; }
-    .contact-items { display: grid; gap: 22px; margin: 30px 0; }
-    .contact-item { display: flex; align-items: flex-start; gap: 14px; }
-    .contact-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; color: var(--red); background: #fff0ef; border-radius: 12px; }
-    .contact-icon svg { width: 19px; height: 19px; }
-    .contact-item small { display: block; margin-bottom: 5px; color: #8a95a4; font-size: 10px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
-    .contact-item a, .contact-item address { color: var(--ink); font-size: 14px; font-style: normal; font-weight: 700; line-height: 1.55; }
-    .contact-item a:hover { color: var(--red); }
-    .socials { display: flex; gap: 9px; }
-    .socials a { width: 42px; height: 42px; display: grid; place-items: center; color: var(--ink); background: #f0f2f5; border-radius: 11px; transition: color .2s, background .2s, transform .2s; }
-    .socials a:hover { transform: translateY(-2px); color: #fff; background: var(--ink); }
-    .socials svg { width: 18px; height: 18px; }
-    .map-wrap { min-height: 420px; overflow: hidden; background: #e8edf2; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 35px rgba(16,23,34,.07); }
-    .map-wrap iframe { width: 100%; height: 100%; min-height: 420px; border: 0; }
+/* ---------- Неоновий логотип ---------- */
+.neon { overflow: visible; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 3px var(--glow)) drop-shadow(0 0 14px var(--glow-2)) }
+.neon use:first-child { fill: var(--neon); stroke: var(--neon); stroke-width: 9 }
+.neon use:last-child { fill: #ffb0ba }
 
-    footer { padding: 27px 0; color: #aab4c1; background: #0c121b; }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .footer-brand { color: #fff; font: 800 17px Manrope, sans-serif; letter-spacing: -.05em; }
-    .footer-brand span { color: #ff7068; }
-    .footer-copy { margin-top: 5px; color: #8793a2; font-size: 10px; }
-    .footer-note { font-size: 11px; }
-    .mobile-call { display: none; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+/* ---------- Кнопки ---------- */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 56px; padding: 0 22px; border: 0; border-radius: 8px; cursor: pointer;
+  color: var(--light); background: #3d454c; font: 600 17px/1.15 var(--text); text-align: center; text-decoration: none;
+  box-shadow: inset 0 0 0 1.5px #707b84; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.btn svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; pointer-events: none; box-shadow: 0 0 0 2px var(--neon), 0 0 20px var(--glow), inset 0 0 14px var(--glow-2) }
+.btn.red { background: var(--fill); box-shadow: 0 0 26px -4px var(--glow) }
+.btn:active::after, .btn:focus-visible::after { opacity: 1 }
+@media (hover: hover) { .btn:hover::after { opacity: 1; animation: ignite .34s } }
+@keyframes ignite { 0% { opacity: 0 } 25% { opacity: .9 } 45% { opacity: .25 } 100% { opacity: 1 } }
 
-    @media (max-width: 980px) {
-      .nav { gap: 18px; }
-      .header-phone { display: none; }
-      .quick-request { grid-template-columns: 1fr 1fr; }
-      .quick-title { grid-column: 1 / -1; }
-      .quick-request .btn { width: 100%; }
-      .why-grid { gap: 38px; }
-      .category-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero-stamp { display: none; }
-    }
-    @media (max-width: 700px) {
-      .container { width: min(100% - 32px, var(--max)); }
-      .topline-inner { min-height: 34px; }
-      .topline-left { gap: 0; }
-      .topline-left span:last-child, .topline-right span { display: none; }
-      .header-inner { height: 68px; }
-      .nav { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 13px 20px 20px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 15px 25px rgba(16,23,34,.08); }
-      .nav.is-open { display: flex; flex-direction: column; }
-      .nav a { padding: 14px 5px; border-bottom: 1px solid #eef0f3; font-size: 14px; }
-      .nav a:last-child { border-bottom: 0; }
-      .header-actions .btn { display: none; }
-      .menu-toggle { display: grid; }
-      .hero { min-height: 590px; }
-      .hero::before { background-position: 58% center; }
-      .hero::after { background: linear-gradient(90deg, rgba(10,16,25,.95), rgba(10,16,25,.72)), linear-gradient(0deg, rgba(10,16,25,.35), transparent); }
-      .hero-content { padding: 72px 0 130px; }
-      h1 { font-size: clamp(42px, 12vw, 59px); }
-      .hero-copy { font-size: 15px; }
-      .hero-actions { flex-direction: column; align-items: stretch; max-width: 340px; }
-      .hero-actions .btn { width: 100%; }
-      .hero-note { gap: 12px 16px; font-size: 11px; }
-      .quick-request-wrap { margin-top: -74px; }
-      .quick-request { grid-template-columns: 1fr; padding: 19px; gap: 14px; }
-      .quick-title { grid-column: auto; }
-      .quick-title strong { font-size: 18px; }
-      .section { padding: 76px 0; }
-      .section-head { margin-bottom: 29px; }
-      .category-grid { grid-template-columns: 1fr; gap: 11px; }
-      .category-card { min-height: 146px; padding: 21px; }
-      .category-text p { max-width: 100%; }
-      .why-grid, .contacts-grid { grid-template-columns: 1fr; gap: 32px; }
-      .why-visual { min-height: 300px; }
-      .process { grid-template-columns: 1fr; gap: 12px; }
-      .process-card { padding: 23px; }
-      .process-number { margin-bottom: 18px; }
-      .process-card:not(:last-child)::after { display: none; }
-      .request-band { padding: 34px 25px; }
-      .request-band::after { top: auto; bottom: -30px; right: 0; font-size: 150px; }
-      .map-wrap, .map-wrap iframe { min-height: 320px; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
-      .mobile-call { position: fixed; z-index: 15; right: 16px; bottom: 16px; display: inline-flex; width: 54px; height: 54px; align-items: center; justify-content: center; color: #fff; background: var(--red); border-radius: 50%; box-shadow: 0 8px 24px rgba(231,71,63,.35); }
-      .mobile-call svg { width: 22px; height: 22px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-    }
+/* ---------- Шапка ---------- */
+.top { position: sticky; top: 0; z-index: 20; background: var(--deep); height: var(--bar); display: flex; align-items: center; gap: 28px; padding: 0 var(--side); transition: background-color .3s }
+.js .top:not(.stuck) { background: transparent }
+.logo { flex: none; padding: 8px 0 }
+.logo svg { width: 168px; height: auto; transition: width .35s }
+.top.stuck .logo svg { width: 132px }
+.top nav { display: none; margin-left: auto; gap: clamp(16px, 2.2vw, 32px); white-space: nowrap }
+.top nav a { padding: 12px 0; color: var(--steel); text-decoration: none }
+.top nav a:hover { color: var(--light) }
+.top .btn { min-height: 46px; margin-left: auto; padding: 0 16px; font-size: 16px; white-space: nowrap }
+@media (max-width: 370px) { .logo svg { width: 140px } .top .btn { padding: 0 12px } }
+@media (min-width: 900px) {
+  .logo svg { width: min(20vw, 224px) } .top.stuck .logo svg { width: 160px }
+  .top nav { display: flex } .top .btn { margin-left: 0; padding: 0 20px }
+}
 
-    .category-note { margin: 24px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
-    .messenger-actions { display: flex; flex-wrap: wrap; gap: 10px; grid-column: 1 / -1; }
-    .messenger-actions .btn { flex: 1 1 190px; min-height: 48px; }
-    .btn-viber { color: #fff; background: #665cac; }
-    .btn-viber:hover { background: #554a9c; }
-    .messenger-status { grid-column: 1 / -1; margin: -2px 2px 0; color: #7a8796; font-size: 11px; line-height: 1.55; }
-    .contact-static { color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.55; }
-    .faq-list { display: grid; gap: 10px; max-width: 860px; }
-    .faq-list details { padding: 19px 22px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
-    .faq-list summary { cursor: pointer; color: var(--ink); font-size: 14px; font-weight: 800; }
-    .faq-list details p { margin: 11px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
-  </style>
+/* ---------- Головний екран ---------- */
+.hero {
+  --d: min(122vw, calc(72 * var(--vh)));
+  position: relative; isolation: isolate; overflow: hidden; overflow: clip; min-height: calc(100 * var(--vh)); margin-top: calc(var(--bar) * -1);
+  padding: calc(var(--bar) + 44 * var(--vh) - 90px) var(--side) 26px; display: flex; flex-direction: column; justify-content: flex-end;
+  background: radial-gradient(90% 46% at 12% 2%, color-mix(in srgb, var(--neon) 16%, transparent), transparent 72%);
+}
+.disc { position: absolute; z-index: -2; top: 34px; right: calc(var(--d) * -.24); width: var(--d); aspect-ratio: 1; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none }
+.disc:active { cursor: grabbing }
+.disc::before { content: ""; position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(closest-side, var(--glow-2), transparent); opacity: var(--heat, 0) }
+.disc canvas, .still { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .5s }
+.disc canvas { opacity: 0 }
+.disc.live canvas { opacity: 1 }
+.disc.live .still { opacity: 0 }
+.still { background-size: contain }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 30% 0 0; pointer-events: none; background: linear-gradient(to top, var(--wall) 38%, rgba(36, 40, 44, .82) 58%, transparent) }
+h1, .slogan, .lead { width: fit-content }   /* щоб текст не перекривав диск для миші */
+h1 { font: 600 18px/1.3 var(--text) }
+.slogan { margin: 8px 0 14px -.03em; font: 800 min(13.6vw, 104px)/.94 var(--display) }
+.js .slogan { animation: lit .01s 2.6s both }
+@keyframes lit { from { color: #454d54 } to { color: var(--light) } }
+.lead { max-width: 62ch; color: var(--steel); text-wrap: balance }
+.cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px }
+.cta .red { grid-column: 1 / -1 }
+.hint { display: none }
+@media (min-width: 900px) {
+  .hero { --d: min(62vw, calc(100 * var(--vh))); min-height: max(640px, calc(100 * var(--vh))); padding-top: var(--bar); padding-bottom: 0; justify-content: center }
+  .hero::before { display: none }
+  .disc { top: 52%; right: calc(var(--d) * -.13); margin-top: calc(var(--d) / -2) }
+  h1 { font-size: 22px }
+  .slogan { margin: 14px 0 22px -.03em; font-size: min(8.2vw, calc(17 * var(--vh)), 146px) }
+  .lead { max-width: min(62ch, 48vw); font-size: 20px }
+  .cta { display: flex; margin-top: 32px }
+  .cta .btn { min-height: 62px; padding: 0 28px; font-size: 18px }
+  .hint { display: block; position: absolute; right: var(--side); bottom: 26px; color: var(--steel); font-size: 15px; pointer-events: none }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {   /* телефон боком */
+  .hero { --d: calc(116 * var(--vh)); min-height: calc(100 * var(--vh)); padding-top: calc(var(--bar) + 6px); padding-bottom: 20px }
+  .slogan { font-size: calc(17 * var(--vh)) }
+  .cta { display: flex; margin-top: 16px }
+  .cta .btn { min-height: 54px }
+  .hint { display: none }
+}
+
+/* ---------- Що ми продаємо ---------- */
+.catalog { padding: var(--gap) 0 }
+.plates { display: grid; grid-template-columns: 1fr 1fr; margin-top: 34px; border: solid var(--edge); border-width: 1px 0 0 1px }
+.plates li { border: solid var(--edge); border-width: 0 1px 1px 0; display: grid; grid-row: span 3; grid-template-rows: subgrid }
+.plates a { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; padding: 10px 14px 20px; text-decoration: none; -webkit-tap-highlight-color: transparent }
+.plates p { margin-top: 8px; color: var(--steel); font-size: 15px; line-height: 1.4 }
+.draw { width: 100%; max-width: 300px; margin: 0 auto 8px; overflow: visible; fill: none; stroke: #ccd4da; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round }
+.draw g { transition: transform .6s cubic-bezier(.2, .8, .2, 1) }
+.draw.apart g { transform: translate(calc(var(--x, 0) * 3), calc(var(--y, 0) * 3)) }
+.hot { stroke: var(--neon) }
+.cover { fill: var(--wall) }
+.fat { stroke-width: 5 }
+.ax { stroke: #67717a; stroke-width: 1; stroke-dasharray: 14 4 2 4; stroke-linecap: butt }
+.also { margin-top: 24px; color: var(--steel) }
+/* Під курсором деталі розходяться по осі, як на схемі розбирання */
+@media (hover: hover) {
+  .plates a:hover { background: rgba(255, 255, 255, .035) }
+  .plates a:hover g { transform: translate(var(--x, 0), var(--y, 0)) }
+  .plates a:hover .hot { filter: drop-shadow(0 0 6px var(--glow)) }
+}
+@media (min-width: 900px) {
+  .plates { grid-template-columns: repeat(3, 1fr); margin-top: 52px }
+  .plates a { padding: 26px 34px 34px }
+  .plates p { font-size: 17px; line-height: 1.5 }
+}
+
+/* ---------- Як замовити ---------- */
+.how { padding: var(--gap) 0; background: var(--deep) }
+.steps { margin-top: 40px }
+.steps li { position: relative; padding: 0 0 44px 70px }
+.steps li:last-child { padding-bottom: 0 }
+.steps p { max-width: 42ch; margin-top: 10px; color: var(--steel) }
+.nut { position: absolute; z-index: 1; left: 0; top: -8px; width: 52px; height: 58px }
+.nut svg { width: 100%; height: 100%; fill: var(--deep); stroke: var(--neon); stroke-width: 2.4; stroke-linejoin: round }
+.nut b { position: absolute; inset: 0; display: grid; place-items: center; font: 800 27px/1 var(--display) }
+.run { position: absolute; left: 25px; top: 21px; bottom: -21px; width: 2px; background: var(--neon); box-shadow: 0 0 10px var(--glow); transform-origin: 0 0 }
+.steps li:last-child .run { bottom: 0 }
+.fork { margin-top: 18px }
+.steps .fork p { position: relative; max-width: none; margin-top: 18px }
+.fork p::before { content: ""; position: absolute; left: -45px; top: 12px; width: 32px; height: 2px; background: var(--neon); box-shadow: 0 0 10px var(--glow); transform: scaleX(var(--on, 1)); transform-origin: 0 0 }
+.fork p:last-child::after { content: ""; position: absolute; left: -60px; top: 14px; bottom: 0; width: 30px; background: var(--deep) }   /* ховає лінію нижче останнього відгалуження */
+.fork b { display: block; color: var(--light); font-weight: 600 }
+@media (min-width: 900px) {
+  .how .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 60px }
+  .how .head { position: sticky; top: calc(var(--bar) + 40px); align-self: start }
+  .steps { margin-top: 12px }
+  .steps li { padding: 0 0 74px 96px }
+  .steps h3 { font-size: 46px }
+  .steps p { font-size: 19px }
+  .fork p::before { left: -71px; width: 54px }
+  .fork p:last-child::after { left: -86px }
+}
+
+/* ---------- Чому ми ---------- */
+.why { position: relative; overflow: hidden; overflow: clip; padding: var(--gap) 0 }
+.rotor { position: absolute; top: 50%; right: -62vw; width: 118vw; height: 118vw; margin-top: -59vw; fill: none; stroke: #373e45; stroke-width: 1.6 }
+.why .wrap { position: relative }
+.why li { padding: 30px 0; border-bottom: 1px solid var(--edge) }
+.why li:last-child { border: 0; padding-bottom: 0 }
+.why h3 { font-size: clamp(38px, 5.6vw, 76px) }
+.why p { max-width: 46ch; margin-top: 10px; color: var(--steel) }
+.why ul { margin-top: 14px }
+@media (min-width: 900px) {
+  .rotor { right: -300px; width: 900px; height: 900px; margin-top: -450px; stroke: #3b434a }
+  .why li { display: grid; grid-template-columns: 6fr 5fr; gap: 40px; align-items: center; max-width: 1100px; padding: 40px 0 }
+  .why p { margin: 0; font-size: 19px }
+}
+
+/* ---------- Форма VIN: табличка з металу ---------- */
+.vin { padding: 0 0 var(--gap) }
+.plate {
+  position: relative; padding: 38px 24px 34px; border-radius: 14px; color: var(--ink);
+  background: linear-gradient(172deg, #eceff1, #cfd6db 55%, #e0e5e8);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 #9ea7af, 0 34px 60px -30px rgba(0, 0, 0, .8);
+}
+.plate::before { content: ""; position: absolute; inset: 9px; border: 1.5px solid rgba(29, 33, 36, .3); border-radius: 8px; pointer-events: none }
+.plate > i { position: absolute; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #a6afb7 48%, #6b747c); box-shadow: 0 1px 2px rgba(0, 0, 0, .45) }
+.plate > i:nth-of-type(1) { left: 16px; top: 16px } .plate > i:nth-of-type(2) { right: 16px; top: 16px }
+.plate > i:nth-of-type(3) { left: 16px; bottom: 16px } .plate > i:nth-of-type(4) { right: 16px; bottom: 16px }
+.plate .sub { color: #414950 }
+.plate label, .cap { display: block; margin-bottom: 7px; font-weight: 600; font-size: 16px }
+.plate label span { font-weight: 400; color: #4d565d }
+.field { margin-top: 18px }
+.field input {
+  width: 100%; height: 56px; padding: 0 14px; border: 1.5px solid #65707a; border-radius: 8px;
+  color: var(--ink); background: #f8f9fa; font: 400 18px var(--text)
+}
+.plate input::placeholder { color: #69737b; opacity: 1 }
+.plate :focus-visible { outline-color: var(--fill) }
+.vin-box { margin-top: 26px }
+.cells { position: relative; container-type: inline-size; border-radius: 6px; overflow: clip; background: #b9c1c8; box-shadow: inset 0 2px 5px rgba(29, 33, 36, .38), 0 1px 0 #fff }
+.cells div { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); height: 60px }
+.cells span { display: grid; place-items: center; border-left: 1px solid rgba(29, 33, 36, .2); font: 800 min(7.9cqw, 62px)/1 var(--display); color: var(--ink); text-shadow: 0 1px 0 rgba(255, 255, 255, .75) }
+.cells span:first-child { border: 0 }
+.cells span.now { background: rgba(255, 255, 255, .5); box-shadow: inset 0 -4px 0 var(--fill) }
+.cells span.ghost { color: rgba(29, 33, 36, .28); text-shadow: none }
+/* Справжнє поле лежить поверх клітинок: ширина символу дорівнює ширині клітинки */
+.cells input {
+  --c: calc(100cqw / 17); position: absolute; inset: 0; width: calc(100% + var(--c)); height: 100%; padding: 0 0 0 calc((var(--c) - 1ch) / 2);
+  border: 0; border-radius: 0; background: none; color: transparent; caret-color: transparent; font: 400 16px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: calc(var(--c) - 1ch); text-transform: uppercase
+}
+.cells input:focus { outline: 0 }
+.cells:focus-within { outline: 3px solid var(--fill); outline-offset: 3px }
+.parts { display: grid; grid-template-columns: 3fr 6fr 8fr; margin-top: 9px; color: #414950; font-size: 14px; line-height: 1.2; text-align: center }
+.parts span { margin: 0 2px; padding-top: 5px; border-top: 2px solid #7f8a93 }
+.note { min-height: 1.5em; margin-top: 10px; color: #414950; font-size: 16px; line-height: 1.45 }
+.err { color: #ad1029; font-weight: 600 }
+.bad input, .bad .cells { border-color: #ad1029; box-shadow: 0 0 0 2px #ad1029 }
+.msg { margin: 0; padding: 16px; border-radius: 8px; background: rgba(29, 33, 36, .1); font: 400 16px/1.5 var(--text); white-space: pre-wrap; overflow-wrap: anywhere }
+.send { display: grid; gap: 10px; margin-top: 14px }
+.plate .btn { background: var(--ink); min-height: 60px; box-shadow: none }
+.plate .btn.copy { min-height: 48px; color: var(--ink); background: none; box-shadow: inset 0 0 0 1.5px #65707a; font-size: 16px }
+.small { margin-top: 14px; color: #414950; font-size: 15px; line-height: 1.45 }
+#status { margin-top: 14px; padding: 14px 16px; border-radius: 8px; background: var(--ink); color: var(--light); font-size: 16px; line-height: 1.45 }
+#status:empty { display: none }
+@media (min-width: 900px) {
+  .plate { padding: 60px 64px 58px }
+  .plate::before { inset: 14px } .plate > i { width: 18px; height: 18px }
+  .plate > i:nth-of-type(1) { left: 26px; top: 26px } .plate > i:nth-of-type(2) { right: 26px; top: 26px }
+  .plate > i:nth-of-type(3) { left: 26px; bottom: 26px } .plate > i:nth-of-type(4) { right: 26px; bottom: 26px }
+  .cells div { height: 104px }
+  .parts { font-size: 16px }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 18px }
+  .send { grid-template-columns: repeat(auto-fit, minmax(246px, 1fr)) } .send .copy { grid-column: 1 / -1 }
+}
+
+/* ---------- Контакти ---------- */
+.place { padding: var(--gap) 0; background: var(--deep) }
+.sign { width: max-content; margin: 56px 0 4px; font: 800 clamp(66px, 20vw, 168px)/1 var(--display); color: transparent; -webkit-text-stroke: 2px #59626a }
+.sign.on { -webkit-text-stroke-color: var(--neon); filter: drop-shadow(0 0 4px var(--glow)) drop-shadow(0 0 20px var(--glow-2)) }
+.when { color: var(--steel) }
+.hours { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 18px }
+.hours th, .hours td { padding: 13px 0; border-top: 1px solid var(--edge); text-align: left; font-weight: 400; color: var(--steel) }
+.hours td { text-align: right; font-variant-numeric: tabular-nums }
+.hours .today th, .hours .today td { color: var(--light); font-weight: 600 }
+.addr { max-width: 34ch; margin: 16px 0 26px; color: var(--steel); font-style: normal }
+.go { display: grid; gap: 10px }
+.tel { display: inline-block; margin-top: 22px; white-space: nowrap; font: 800 clamp(40px, 5vw, 64px)/1 var(--display); text-decoration: none }
+@media (min-width: 900px) {
+  .place .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 90px; align-items: start }
+  .place h2 { font-size: min(6.4vw, 88px) }
+  .addr { font-size: 19px }
+  .sign { margin-top: -14px; font-size: min(10.4vw, 148px) }
+  .go { justify-content: start }
+  .go .btn { padding: 0 34px }
+}
+
+/* ---------- Низ сторінки та кнопки зв’язку на телефоні ---------- */
+footer { padding: 30px var(--pad) calc(104px + env(safe-area-inset-bottom)); border-top: 1px solid var(--iron); background: var(--deep); color: var(--steel); font-size: 15px; text-align: center }
+.dock { position: fixed; z-index: 30; inset: auto 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 9px 10px calc(9px + env(safe-area-inset-bottom)); background: rgba(27, 30, 33, .97); border-top: 1px solid var(--edge); transform: translateY(110%); visibility: hidden; transition: transform .3s, visibility 0s .3s }
+.dock.on { transform: none; visibility: visible; transition: transform .3s }
+.dock .btn { min-height: 54px; padding: 0 6px; gap: 7px; font-size: 16px }
+@media (max-width: 350px) { .dock svg { display: none } }
+.toast { position: fixed; z-index: 40; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 32px); padding: 14px 18px; border-radius: 8px; color: var(--ink); background: var(--plate); font-size: 16px; line-height: 1.4; transform: translateX(-50%); box-shadow: 0 12px 34px rgba(0, 0, 0, .5) }
+.toast:empty { display: none }
+@media (min-width: 900px) { footer { padding-bottom: 34px } .dock { display: none } .toast { bottom: 32px } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
+</style>
 </head>
 <body>
-  <div id="top"></div>
-  <div class="topline">
-    <div class="container topline-inner">
-      <div class="topline-left"><span><i class="dot"></i>AutoStar · магазин автозапчастин</span><span>Стрий, Львівська область</span></div>
-      <div class="topline-right"><span>Потрібна деталь? Допоможемо підібрати</span><a href="tel:+380992909950">+38 (099) 290-99-50</a></div>
-    </div>
-  </div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="AutoStar — на головну">
-        <span class="brand-mark">AS</span>
-        <span><span class="brand-name">Auto<span>Star</span></span><span class="brand-caption">Автозапчастини</span></span>
-      </a>
-      <nav class="nav" id="site-nav" aria-label="Головна навігація">
-        <a href="#categories">Категорії</a>
-        <a href="#about">Чому AutoStar</a>
-        <a href="#how">Як замовити</a>
-        <a href="#faq">Питання</a>
-        <a href="#contacts">Контакти</a>
-      </nav>
-      <div class="header-actions">
-        <a class="header-phone" href="tel:+380992909950"><small>Зателефонуйте нам</small>+38 (099) 290-99-50</a>
-        <a class="btn btn-primary" href="#request">Підібрати запчастину</a>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="site-nav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
+<!-- Логотип: контур використовується в шапці та на супорті 3D-диска -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 811 173"><path id="logo-path" d="M214.6 158.5q.4.7.4 1.7 0 1.5-1.1 2.6-1 1.1-2.7 1.1-1.1 0-2-.5t-1.3-1.5q-1.9-3.7-3.3-9.3-1.5-5.5-2.5-12.3-1.1-6.8-1.7-14.6-.7-7.9-1.1-16.3l-16.8 2.2-21.4 2.8q-8.4 1.2-17.1 2.1-21.4 23.3-45 35.4t-47.5 12q-10.6 0-18.3-2-7.8-2.1-12.8-4.7-5.1-2.5-7.6-4.7l-2.8-2.4q-1-1-1-2.6t1.1-2.7 2.6-1.1q1.7 0 2.8 1.2l2.4 2q2.2 1.9 6.6 4t11 3.8q6.7 1.7 15.9 1.7 12.6 0 24.1-3.4t21.7-8.9 19.1-12.4 16.1-14.2q-7.1.6-14.1.9t-13.8.3q-13.4 0-25.5-1.5t-21.3-5.1-14.7-9.4T37.6 88q0-4 1.6-8t4-7.2q2.3-3.3 4.8-5.4 2.5-2 4.3-2 1.4 0 2.6 1t1.2 2.7q0 .9-.4 1.7-.4.9-1.2 1.4l-1.7 1.4q-1.5 1.2-3.2 3.2-1.7 2.1-3.1 5-1.4 2.8-1.4 6.1 0 5.7 3.9 10 4 4.4 11.5 7.3 7.6 3 18.6 4.5t25.1 1.5q8.1 0 17.1-.5t19-1.5q4.8-5.3 8.5-10t6.3-8.4l9-13 9.4-14 9.1-14.1 8.3-13.1 7-11.1 5.1-8.4q.6-2.7 1.8-4.9t3.9-2.3q1.5 0 2.9 1.3 1.4 1.2 1.4 3.1 0 1.4-1 3t-1.9 2.7l-.9 8.1q-.7 6.2-1.3 15.1-.7 9-1.1 19.7-.5 10.8-.5 21.8v8.1l.2 8.1 21.9-2.7 7.3-.7q1.3 0 2.5 1 1.3 1.1 1.3 2.8 0 1.4-.9 2.5-1 1-2.5 1.2l-4.2.5-5.9.7-8.2.9-11 1.4q.3 8.2 1 15.7t1.6 14.1 2.2 11.7 3 8.5m-54.5-51.6 21.5-2.9 17.4-2.2-.1-8.6-.1-8.7q0-14.1.5-27t1.4-22.3l-8.8 13.9-10.1 15.7-10.5 15.7-10.1 14.6-4.9 6.6-5 6.3 4.4-.5zm112.4 40.9q-3.5 5.7-8.1 9-4.7 3.3-9.4 3.3-3.8 0-6.8-1.4t-5.2-3.9-3.3-6.2-1.2-8.1q0-7 1.3-12.4t3-9.1 3-5.5l1.4-1.9q.5-.6 1.2-.9.8-.3 1.6-.3 1.6 0 2.6 1.1 1.1 1.2 1.1 2.7 0 .6-.3 1.2l-.5 1.2-1.6 2.7q-1.1 1.9-2.3 4.9t-2.1 7-.9 9.3q0 5.9 2.3 8.9 2.4 3.1 6.7 3.1 1.8 0 4.1-1.2 2.4-1.1 4.7-3.5 2.2-2.4 3.9-6.1t2.2-8.7l1.5-17.2q.2-1.5 1.3-2.5t2.6-1q1.7 0 2.7 1.2 1 1.3 1 2.9l-1.3 16.6q-.2 2.1.2 5.5.3 3.4 1.4 6.7t3.3 5.6 5.8 2.4q2.6 0 5.1-1.4t4.8-3.5 4.3-5q1.9-2.7 3.5-5.5t2.9-5.4l2-4.3q.5-1.1 1.4-1.7t2-.6q1.8 0 2.8 1.2t1 2.6q0 .8-.3 1.5l-1.5 3.3q-1.2 2.6-3 5.8-1.9 3.3-4.5 6.9t-5.8 6.7-7 5q-3.7 1.9-8 1.9-5.9 0-9.8-3.4-3.9-3.3-5.8-9.5M392 58.9q0 1.6-1.1 2.5-1.1 1-2.7 1h-50.7v1.1q0 6.1-.9 13t-2.5 13.7q-1.5 6.9-3.5 13.4-1.9 6.5-4 12-2 5.5-4 9.5t-3.6 6.1q1.3 4.6 3.1 8.6 1.8 3.9 4 6.8 2.3 3 4.9 4.7t5.6 1.7q3.5 0 6.9-2.9 3.5-3 6.4-7t5.2-8.3q2.3-4.1 3.3-6.6 1-2.4 3.5-2.4 1.7 0 2.7 1.2t1.1 2.6q0 .7-.3 1.4l-1.4 3.2-3 5.8q-1.9 3.3-4.4 6.9-2.4 3.7-5.5 6.7-3 3-6.5 5t-7.4 2q-6.9 0-12.4-4.5t-9.4-12.6-5.8-19.2-2-24.3l.1-7.8.4-9.4q.3-4.9.9-10.2t1.6-10.2h-35.9q-1.6 0-2.7-1t-1.1-2.5q0-1.6 1.1-2.6t2.7-.9h37.6q1-3.6 2.3-6.6 1.4-3 3.2-5.2 1.7-2.2 3.8-3.5 2.2-1.2 4.8-1.2t4.4 1.2 3.1 3.5 2 5.2q.8 3 1.2 6.6h51.1q1.6 0 2.7.9t1.1 2.6m-75.3 62.3q3-6.6 5.4-14.3 2.5-7.6 4.2-15.4t2.7-15.3 1-13.8h-11.8q-1.4 6.2-2.3 15.4t-.8 22.2q0 7.3.4 12.2.4 5 1.2 9m9.3-74.8q-.9 0-2.6 1.9-1.7 2-3.4 7.1h9.6q-.5-4.2-1.5-6.6t-2.1-2.4M404.9 148q-2.5 0-4.4-.4-1.5 3-3.6 5.5-2.1 2.6-4.8 4.5-2.8 1.9-6.2 3t-7.4 1.1q-4.7 0-8.6-1.6t-6.8-4.7q-2.9-2.9-4.5-7.1t-1.6-9.1q0-6.4 2.3-11.1 2.3-4.8 5.3-7.9t6-4.7 4.5-1.6q1.7 0 2.5.9t.9 2.4q0 1.7-1.1 2.6-1 .8-2.6 1.6t-3.4 2.2-3.3 3.7-2.6 5.2-1 6.7q0 3.3 1 6.1 1 2.9 2.9 4.9t4.5 3.2 5.8 1.2q5.7 0 9.4-2.7 3.8-2.6 5.8-6.7-5.9-3.1-9.7-8.8t-3.8-12.8q0-5.7 2.7-9.3t7.3-3.6q2.7 0 5.1 1.3t4.3 4.1 2.9 7.2q1.1 4.4 1.1 10.5 0 3.2-.8 6.7l1.2.1h1.3q3.4 0 6.1-.8t4.9-2.4 3.9-4.1 3.4-5.8q.3-.6 1.3-1.2t2-.5q1.3 0 2.4 1 1.2 1.1 1.2 2.8 0 .8-.4 1.8l-.8 1.7q-1.7 3-3.9 5.7t-5.4 4.8q-3 2.1-6.8 3.3t-8.5 1.1m-17.1-25.2q0 1.9.5 4t1.6 4.1 2.5 3.9q1.6 1.9 3.7 3.2.3-2.1.3-4.1 0-2.7-.4-5.5t-1.1-5.2-1.9-3.7q-1.1-1.5-2.6-1.5-.6 0-1.6.9t-1 3.9M601.1 54q-.3 1.4-1.3 2.2t-2.2.8q-1.8 0-2.9-1.2t-1.1-2.6q0-1.5.3-3 .3-1.4.3-2.8 0-7.3-4.5-13.1T577 24.5t-20.1-6q-11.8-2.1-26.3-2.1-11.1 0-22.4 1.4-11.2 1.5-21.5 4.2t-19.4 6.9-15.6 9.6Q445 44 441.2 50.6q-3.8 6.7-3.8 14.6 0 6.1 2.7 10.7 2.6 4.7 7.2 8.1 4.6 3.5 10.9 5.9 6.2 2.5 13.5 4.1 7.3 1.7 15.2 2.8t15.9 1.7l15.4 1.3q11.5 1 20.6 2.1t16 2.8q11.5 2.9 17 8.3t5.5 14.4q0 8.7-4.8 15.3t-13.1 11.1-19.4 6.8-23.8 2.3q-13.8 0-24.2-1.8-10.5-1.9-17.5-4.2-7.1-2.2-10.8-4.1l-4-2.1q-1.8-1-1.8-3.2 0-1.7 1.2-2.7t2.6-1.1q1.1 0 2 .6l3.5 1.8q3.3 1.7 10 3.8 6.6 2.1 16.4 3.8t22.8 1.7 22.8-2.1 16.7-5.9q6.7-3.7 10.1-8.8 3.5-5 3.5-10.9 0-3.5-1.3-6.1-1.2-2.5-3.4-4.4-2.2-1.8-5.3-3.1t-6.6-2.2q-3.8-1-8.1-1.7-4.4-.7-9-1.2l-9.2-.9-9.2-.8L502 106q-18.2-1.5-31.7-4.7-13.6-3.1-22.6-8.1t-13.5-11.8q-4.5-6.9-4.5-16.1 0-9.4 4.3-17.3 4.2-7.8 11.6-14.1t17.2-11 21-7.7 23.2-4.7Q519 9 530.6 9q14.5 0 25.3 1.8 10.7 1.7 18.3 4.4t12.6 6.3q4.9 3.5 7.9 6.9 7.1 8.3 7.1 18.9 0 3.5-.7 6.7m71.5 4.9q0 1.6-1.1 2.5-1.1 1-2.7 1h-50.7v1.1q0 6.1-.9 13t-2.4 13.7q-1.6 6.9-3.6 13.4-1.9 6.5-4 12-2 5.5-4 9.5t-3.6 6.1q1.3 4.6 3.1 8.6 1.8 3.9 4.1 6.8 2.2 3 4.8 4.7t5.6 1.7q3.5 0 7-2.9 3.4-3 6.4-7 2.9-4.1 5.2-8.3 2.2-4.1 3.2-6.6 1-2.4 3.5-2.4 1.7 0 2.7 1.2t1.1 2.6q0 .7-.3 1.4l-1.4 3.2-3 5.8q-1.9 3.3-4.4 6.9-2.4 3.7-5.4 6.7t-6.6 5-7.4 2q-6.9 0-12.4-4.5t-9.3-12.6q-3.9-8.1-5.9-19.2t-2-24.3l.1-7.8.4-9.4q.3-4.9.9-10.2t1.6-10.2h-35.9q-1.6 0-2.7-1t-1.1-2.5q0-1.6 1.1-2.6t2.7-.9h37.6q1-3.6 2.3-6.6 1.4-3 3.2-5.2 1.7-2.2 3.8-3.5 2.2-1.2 4.8-1.2t4.4 1.2 3.1 3.5 2.1 5.2q.7 3 1.1 6.6h51.1q1.6 0 2.7.9t1.1 2.6m-75.3 62.3q3-6.6 5.5-14.3 2.4-7.6 4.2-15.4 1.7-7.8 2.7-15.3.9-7.5.9-13.8h-11.8q-1.4 6.2-2.2 15.4t-.9 22.2q0 7.3.4 12.2.4 5 1.2 9m9.3-74.8q-.9 0-2.6 1.9-1.7 2-3.4 7.1h9.6q-.5-4.2-1.4-6.6-1-2.4-2.2-2.4m110.1 84.7-1.6 3.3-3.2 5.9q-2 3.3-4.6 6.9t-5.8 6.6-6.9 5-7.8 1.9q-5.8 0-9.8-3.7-3.9-3.7-5.7-9.3-3.4 5.7-8.1 9.1t-9.4 3.3q-3.7 0-6.7-1.3t-5.1-3.9q-2.1-2.4-3.2-5.7t-1.2-7.2q0-7.8 2.6-13.8 2.7-5.9 6.8-9.9t9-6 9.6-2q3.1 0 5.7.9t4.5 1.8q1.8 1 2.8 1.8l1.1 1q1.1 1.3 1.1 2.7t-1.1 2.7q-1.1 1.1-2.6 1.1-1.6 0-2.7-1.1l-.9-.7q-.7-.6-1.9-1.2t-2.8-1.1-3.8-.4q-3.1 0-6.6 1.4t-6.4 4.3q-2.9 3-4.8 7.4-2 4.5-2 10.6 0 1.9.4 3.9.4 1.9 1.4 3.5t2.7 2.6 4.2 1q1.8 0 4.1-1.2 2.4-1.2 4.5-3.7 2.2-2.5 4-6.3t2.4-9q.2-1.4 1.3-2.4t2.6-.9 2.4 1.1q1.1 1.1 1.2 2.5l.4 5.3q.3 3.5 1.4 6.9t3.1 5.9q2.1 2.5 5.8 2.5 2.4 0 4.8-1.3 2.3-1.3 4.6-3.5 2.2-2.1 4.3-4.8 2-2.8 3.7-5.6t3-5.4l2.2-4.5q.5-1.1 1.5-1.7t2-.6q1.7 0 2.8 1.3 1 1.2 1 2.6 0 .7-.3 1.4m3.6-13.2q-.4 2.7-1 5l-1.1 4.2-1 2.8-.5 1.2q-1 2.3-3.5 2.3-1.4 0-2.6-1-1.2-1.1-1.2-2.7 0-.6.2-.9l.6-1.2 1-3q.6-2.1 1.5-6.5l-3.5-.1q-1.8-.1-3.4-.7t-2.5-1.9q-1-1.3-1-3.6 0-1.7.9-4.6t2.6-5.7 3.6-4.9 4-2q2.3 0 3.8 1.7 1.4 1.7 2.2 4.2.8 2.4 1.1 5.1t.4 4.7l3.3-.1h3.2q5.7 0 8.7 2.5t3 8.2q0 2.3-.3 4.8l-.7 5.1-.7 5.3q-.3 2.6-.3 5.1 0 3.6 1 6 1 2.3 2.5 3.7t3.2 2 3.1.5q4.3 0 8.1-2.8t7-6.7q3.2-4 5.8-8.4l4.2-7.7q.5-.9 1.4-1.4t1.9-.5q1.8 0 2.8 1.1t1 2.6q0 1-.4 1.8l-5.4 9.3q-3 5.1-6.9 9.6t-8.8 7.6q-4.8 3.1-10.6 3.1-3.6 0-6.8-1.3t-5.6-3.9q-2.3-2.6-3.7-6.4-1.4-3.7-1.4-8.4 0-5 1-9.9t1-9.5q0-1.9-.9-2.8-.8-1-3.7-1h-3zm-6.7-7.4-.1-1.8-.1-2.3-.4-1.9q-.3-.8-.6-.8t-.7.7l-1 1.8-.9 2.3-.6 2Zm78.3 45.6q0 2.3-1.5 3.8-1.6 1.6-3.9 1.6t-3.8-1.6q-1.6-1.5-1.6-3.8t1.6-3.7q1.5-1.6 3.8-1.6t3.9 1.6q1.5 1.5 1.5 3.7"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.9c-.8.3-.8 1.4.1 1.7l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.7 3.5c.6.4 1.4.1 1.5-.6L22.6 4.4c.1-.7-.5-1.2-1.1-.9zM7.6 14.1l10.2-6.9-7.9 8.2-.5 4.3"/></symbol>
+  <symbol id="i-vb" viewBox="0 0 24 24"><path d="M12 2.5c-6 0-9 2.4-9 8.3 0 3.5 1 5.7 3 7v3.7l3.2-2.8c.9.1 1.8.2 2.8.2 6 0 9-2.3 9-8.1s-3-8.3-9-8.3z"/><path d="M8.3 7.3c-.8.7-.9 1.7-.3 2.9 1.1 2.3 2.8 4 5.1 5 1.2.5 2.2.4 2.9-.5l.2-.7-2.2-1.5-1.2 1c-1.4-.6-2.4-1.6-3-3l1-1.2-1.5-2.2z"/><path d="M12.6 6.7c2.2.1 3.6 1.5 3.7 3.7"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M21.5 16.7v2.8a2 2 0 0 1-2.2 2A18.5 18.5 0 0 1 2.5 4.7a2 2 0 0 1 2-2.2h2.8a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.3 10a15 15 0 0 0 5.7 5.7l1.1-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7.5-6.3 7.5-12a7.5 7.5 0 0 0-15 0c0 5.7 7.5 12 7.5 12z"/><circle cx="12" cy="9.5" r="2.600"/></symbol>
+</svg>
+
+<header class="top" id="top-bar">
+  <a class="logo" href="#top" aria-label="AutoStar, на початок сторінки">
+    <svg class="neon" viewBox="0 0 811 173" width="168" height="36" aria-hidden="true"><use href="#logo"/><use href="#logo"/></svg>
+  </a>
+  <nav aria-label="Розділи сторінки">
+    <a href="#catalog">Що продаємо</a>
+    <a href="#how">Як замовити</a>
+    <a href="#why">Чому ми</a>
+    <a href="#place">Контакти</a>
+  </nav>
+  <a class="btn" href="#vin">Підбір за VIN</a>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="disc" id="disc" aria-hidden="true"><div class="still"></div><canvas></canvas></div>
+    <h1>AutoStar, автозапчастини у Стрию</h1>
+    <p class="slogan" id="slogan">Деталь підійде<br>з першого разу</p>
+    <p class="lead">Надішліть VIN, а ми перевіримо сумісність, ціну й наявність.</p>
+    <div class="cta" id="cta">
+      <a class="btn" href="https://t.me/+380992909950" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a>
+      <a class="btn" href="viber://chat?number=%2B380992909950"><svg aria-hidden="true"><use href="#i-vb"/></svg>Viber</a>
+      <a class="btn red" href="tel:+380992909950"><svg aria-hidden="true"><use href="#i-call"/></svg>Дзвонити 099 290-99-50</a>
+    </div>
+    <p class="hint" aria-hidden="true">Натисніть на диск, і він загальмує</p>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <div class="wrap">
+      <h2>Що ми продаємо</h2>
+      <p class="sub">Натисніть на розділ, і ми впишемо його у форму підбору.</p>
+      <ul class="plates">
+        <li><a href="#vin" data-part="Двигун і трансмісія"><svg class="draw" viewBox="0 0 200 150" aria-hidden="true"><path class="ax" d="M74 18v126M108 92h78M146 54v76"/><g style="--y:-7px"><path d="M44 40a8 8 0 0 1 8-8h44a8 8 0 0 1 8 8v36H92l-4-8H60l-4 8H44z"/><circle cx="74" cy="66" r="6.5"/><path class="hot" d="M44 42h60M44 49h60M44 56h60"/></g><g style="--y:5px"><path d="M67 78l-6 29M81 78l6 29"/><circle cx="74" cy="121" r="17"/><circle cx="74" cy="121" r="9"/><path d="M52 121h5M91 121h5"/></g><g style="--x:9px"><path d="M141.7 66.4L142.7 58.2L149.3 58.2L150.3 66.4L156.3 68.1L161.5 61.7L167.1 65.3L163.5 72.7L167.5 77.4L175.4 74.9L178.2 80.9L171.1 85.2L172.0 91.4L180.0 93.6L179.0 100.1L170.8 99.9L168.2 105.6L173.7 111.7L169.4 116.7L162.6 112.0L157.3 115.4L158.7 123.5L152.4 125.4L149.1 117.8L142.9 117.8L139.6 125.4L133.3 123.5L134.7 115.4L129.4 112.0L122.6 116.7L118.3 111.7L123.8 105.6L121.2 99.9L113.0 100.1L112.0 93.6L120.0 91.4L120.9 85.2L113.8 80.9L116.6 74.9L124.5 77.4L128.5 72.7L124.9 65.3L130.5 61.8L135.7 68.1z"/><circle cx="146" cy="92" r="17"/><circle cx="146" cy="92" r="6"/><path d="M146 75v11M146 98v11M129 92h11M152 92h11"/></g></svg><h3>Двигун і трансмісія</h3><p>Ремені, помпи, термостати, охолодження, зчеплення.</p></a></li>
+        <li><a href="#vin" data-part="Гальма"><svg class="draw" viewBox="0 0 200 150" aria-hidden="true"><path class="ax" d="M26 82h142M92 16v132"/><g><circle cx="92" cy="82" r="54"/><circle cx="92" cy="82" r="31"/><circle cx="92" cy="82" r="9"/><circle cx="92.0" cy="62.5" r="3.2"/><circle cx="110.5" cy="76.0" r="3.2"/><circle cx="103.5" cy="97.8" r="3.2"/><circle cx="80.5" cy="97.8" r="3.2"/><circle cx="73.5" cy="76.0" r="3.2"/><circle cx="134.1" cy="87.9" r="2.3"/><circle cx="127.4" cy="105.6" r="2.3"/><circle cx="113.6" cy="118.6" r="2.3"/><circle cx="95.6" cy="124.3" r="2.3"/><circle cx="76.9" cy="121.7" r="2.3"/><circle cx="61.1" cy="111.2" r="2.3"/><circle cx="51.5" cy="94.9" r="2.3"/><circle cx="49.9" cy="76.1" r="2.3"/><circle cx="56.6" cy="58.4" r="2.3"/><circle cx="70.4" cy="45.4" r="2.3"/><circle cx="88.4" cy="39.7" r="2.3"/><circle cx="107.1" cy="42.3" r="2.3"/><circle cx="122.9" cy="52.8" r="2.3"/><circle cx="132.5" cy="69.1" r="2.3"/></g><g class="hot" style="--x:10px;--y:-7px"><path class="cover" d="M105.1 20.4A63 63 0 0 1 154.4 73.2L127.6 77.0A36 36 0 0 0 99.5 46.8z"/><path d="M118.3 32.6A56 56 0 0 1 143.2 59.2L131.3 64.5A43 43 0 0 0 112.2 44.0z"/></g></svg><h3>Гальма</h3><p>Диски, колодки, супорти, датчики, гідравліка.</p></a></li>
+        <li><a href="#vin" data-part="Підвіска"><svg class="draw" viewBox="0 0 200 150" aria-hidden="true"><path class="ax" d="M100 6v140"/><g style="--y:-8px"><path d="M74 24h52l8 12H66z"/><path d="M84 24v-9M100 24v-9M116 24v-9M100 36v8"/></g><g class="hot"><path class="fat" d="M71 56l58-8M71 67.500l58-8M71 79l58-8M71 90.500l58-8M71 102l58-8"/></g><g style="--y:8px"><path d="M62 108h76l-7 8H69z"/><path d="M84 116h32v18a4 4 0 0 1-4 4H88a4 4 0 0 1-4-4z"/><circle cx="100" cy="127" r="5"/></g></svg><h3>Підвіска</h3><p>Амортизатори, важелі, сайлентблоки, опори, тяги.</p></a></li>
+        <li><a href="#vin" data-part="Електрика"><svg class="draw" viewBox="0 0 200 150" aria-hidden="true"><path class="ax" d="M68 40v34M132 42v32"/><g style="--y:4px"><path d="M42 66a5 5 0 0 1 5-5h106a5 5 0 0 1 5 5v62a5 5 0 0 1-5 5H47a5 5 0 0 1-5-5z"/><path d="M42 78h116M58 61v-9h20v9M122 61v-9h20v9"/><path d="M124 104h16M60 104h16M68 96v16"/></g><g class="hot" style="--y:-8px"><path class="cover" d="M54 52a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v4H54z"/><path d="M68 48V36c0-12 8-18 20-18h30c12 0 18 6 30 6h22"/></g></svg><h3>Електрика</h3><p>Акумулятори, стартери, генератори, свічки.</p></a></li>
+        <li><a href="#vin" data-part="Фільтри і масла"><svg class="draw" viewBox="0 0 200 150" aria-hidden="true"><path class="ax" d="M82 18v126M152 44v80"/><g style="--x:-5px"><path d="M46 50c0-12 8-18 18-18h36c10 0 18 6 18 18v62H46z"/><path d="M58 36v22M70 32v26M82 32v26M94 32v26M106 36v22M46 66h72"/><path d="M41 112h82v13a5 5 0 0 1-5 5H46a5 5 0 0 1-5-5z"/></g><g class="hot" style="--x:8px;--y:-6px"><path d="M152 56c11 15 18 25 18 35a18 18 0 0 1-36 0c0-10 7-20 18-35z"/><path d="M142 93a10 10 0 0 0 8 9"/></g></svg><h3>Фільтри і масла</h3><p>Моторні оливи, фільтри, технічні рідини.</p></a></li>
+        <li><a href="#vin" data-part="Кузовні деталі"><svg class="draw" viewBox="0 0 200 150" aria-hidden="true"><path class="ax" d="M8 110h190M52 88v44M160 88v44"/><g><path d="M36 108H22c-4 0-7-3-7-7V88c0-6 3-10 9-12l27-7c14-17 27-26 47-26h20c17 0 29 8 40 25l17 4c8 2 12 8 12 15v14c0 4-3 7-7 7h-8M68 108h76"/><circle cx="52" cy="110" r="14"/><circle cx="52" cy="110" r="5"/><circle cx="160" cy="110" r="14"/><circle cx="160" cy="110" r="5"/><path d="M114 51h8c11 0 18 5 26 17h-34z"/><path d="M16 88h10M182 84h-9"/></g><g class="hot" style="--x:-7px;--y:9px"><path class="cover" d="M66 69c10-12 20-18 34-18h7v50H74c-3 0-5-2-5-5z"/><path d="M66 69h41M96 78h7"/></g></svg><h3>Кузовні деталі</h3><p>Дзеркала, фари, ліхтарі, елементи кузова.</p></a></li>
+      </ul>
+      <p class="also">Про автохімію, шини, двірники, килимки й чохли теж можна запитати.</p>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="head">
+        <h2>Як замовити</h2>
+        <p class="sub">Не знаєте назви деталі? Опишіть, що сталося з авто, або додайте фото в чаті.</p>
       </div>
+      <ol class="steps" id="steps">
+        <li><i class="run"></i><span class="nut" aria-hidden="true"><svg viewBox="0 0 52 58"><path d="M26 2 49 15.5v27L26 56 3 42.5v-27z"/></svg><b>1</b></span>
+          <h3>Надішліть VIN</h3>
+          <p>17 символів із графи E свідоцтва про реєстрацію. Через форму нижче або просто в чат.</p></li>
+        <li><i class="run"></i><span class="nut" aria-hidden="true"><svg viewBox="0 0 52 58"><path d="M26 2 49 15.5v27L26 56 3 42.5v-27z"/></svg><b>2</b></span>
+          <h3>Ми підберемо деталь</h3>
+          <p>Перевіримо сумісність, запропонуємо варіанти, назвемо ціну й термін.</p></li>
+        <li><i class="run"></i><span class="nut" aria-hidden="true"><svg viewBox="0 0 52 58"><path d="M26 2 49 15.5v27L26 56 3 42.5v-27z"/></svg><b>3</b></span>
+          <h3>Отримайте замовлення</h3>
+          <div class="fork">
+            <p><b>У магазині</b>Стрий, вул. Олесницького,&nbsp;9</p>
+            <p><b>Відправленням</b>Спосіб і вартість погодимо до оплати</p>
+          </div></li>
+      </ol>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero-content">
-          <div class="eyebrow">Магазин автозапчастин · Стрий</div>
-          <h1 id="hero-title">AutoStar<br><span>у Стрию</span></h1>
-          <p class="hero-copy">AutoStar — магазин автозапчастин у Стрию. Допоможемо підібрати деталі за VIN-кодом, OEM-номером або назвою. Уточнюйте ціну, наявність і можливість замовлення безпосередньо в менеджера.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#request">Надіслати запит <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-light" href="tel:+380992909950"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> Зателефонувати</a>
+  <section class="why" id="why">
+    <svg class="rotor" viewBox="0 0 640 640" aria-hidden="true"><path d="M20.0 320.0a300.0 300.0 0 1 0 600.0 0a300.0 300.0 0 1 0 -600.0 0M28.0 320.0a292.0 292.0 0 1 0 584.0 0a292.0 292.0 0 1 0 -584.0 0M152.0 320.0a168.0 168.0 0 1 0 336.0 0a168.0 168.0 0 1 0 -336.0 0M170.0 320.0a150.0 150.0 0 1 0 300.0 0a150.0 150.0 0 1 0 -300.0 0M260.0 320.0a60.0 60.0 0 1 0 120.0 0a60.0 60.0 0 1 0 -120.0 0M280.0 320.0a40.0 40.0 0 1 0 80.0 0a40.0 40.0 0 1 0 -80.0 0M504.8 320.0a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M532.1 298.0a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M556.6 270.6a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M577.6 238.1a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M479.1 224.0a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M491.7 191.3a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M499.3 155.3a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M501.2 116.6a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M408.8 153.7a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M403.4 119.1a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M391.9 84.1a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M374.3 49.7a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M312.8 128.0a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M290.8 100.7a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M263.4 76.2a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M230.9 55.2a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M216.8 153.7a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M184.1 141.1a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M148.1 133.5a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M109.4 131.6a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M146.5 224.0a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M111.9 229.4a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M76.9 240.9a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M42.5 258.5a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M120.8 320.0a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M93.5 342.0a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M69.0 369.4a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M48.0 401.9a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M146.5 416.0a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M133.9 448.7a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M126.3 484.7a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M124.4 523.4a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M216.8 486.3a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M222.2 520.9a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M233.7 555.9a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M251.3 590.3a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M312.8 512.0a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M334.8 539.3a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M362.2 563.8a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M394.7 584.8a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M408.8 486.3a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M441.5 498.9a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M477.5 506.5a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M516.2 508.4a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M479.1 416.0a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M513.7 410.6a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M548.7 399.1a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M583.1 381.5a7.2 7.2 0 1 0 14.4 0a7.2 7.2 0 1 0 -14.4 0M497.7 265.0L509.0 246.7L518.4 226.6L526.0 204.8L531.3 181.5L534.4 157.0L535.0 131.4M361.2 138.6L351.0 119.7L338.3 101.4L323.2 84.0L305.8 67.7L286.0 52.8L264.2 39.5M183.6 193.6L162.1 193.0L139.9 194.9L117.2 199.2L94.4 206.2L71.6 215.8L49.2 228.1M142.3 375.0L131.0 393.3L121.6 413.4L114.0 435.2L108.7 458.5L105.6 483.0L105.0 508.6M278.8 501.4L289.0 520.3L301.7 538.6L316.8 556.0L334.2 572.3L354.0 587.2L375.8 600.5M456.4 446.4L477.9 447.0L500.1 445.1L522.8 440.8L545.6 433.8L568.4 424.2L590.8 411.9M408.0 320.0a18.0 18.0 0 1 0 36.0 0a18.0 18.0 0 1 0 -36.0 0M334.8 219.2a18.0 18.0 0 1 0 36.0 0a18.0 18.0 0 1 0 -36.0 0M216.2 257.7a18.0 18.0 0 1 0 36.0 0a18.0 18.0 0 1 0 -36.0 0M216.2 382.3a18.0 18.0 0 1 0 36.0 0a18.0 18.0 0 1 0 -36.0 0M334.8 420.8a18.0 18.0 0 1 0 36.0 0a18.0 18.0 0 1 0 -36.0 0"/></svg>
+    <div class="wrap">
+      <h2>Чому ми</h2>
+      <ul>
+        <li><h3>Підбір за VIN</h3><p>Модель та сама, а деталі різні: усе залежить від двигуна, року й комплектації. VIN показує, що стоїть саме на вашому авто.</p></li>
+        <li><h3>Швидка доставка</h3><p>Деталі немає на полиці? Замовимо її та назвемо термін ще до оплати.</p></li>
+        <li><h3>Чесні ціни</h3><p>Ціну погоджуємо до замовлення. Якщо є оригінал і аналог, покажемо обидва варіанти.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="vin" id="vin">
+    <div class="wrap">
+      <form class="plate" id="form" novalidate>
+        <i></i><i></i><i></i><i></i>
+        <h2>Підбір за VIN</h2>
+        <p class="sub">Заповніть табличку, і ми складемо повідомлення. Вам залишиться надіслати його в чаті.</p>
+
+        <div class="vin-box" data-field="vin">
+          <label for="f-vin">VIN-код</label>
+          <div class="cells">
+            <div id="cells" aria-hidden="true"></div>
+            <input id="f-vin" name="vin" type="text" lang="en" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="vin-note">
           </div>
-          <div class="hero-note">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Підбір за VIN та OEM</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Оригінальні деталі та аналоги</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Консультація менеджера</span>
+          <div class="parts" aria-hidden="true"><span>виробник</span><span>модель</span><span>саме ваше авто</span></div>
+          <p class="note" id="vin-note" aria-live="polite">Графа E свідоцтва про реєстрацію, табличка під лобовим склом або на стійці дверей.</p>
+        </div>
+
+        <div class="cols">
+          <div>
+            <div class="field" data-field="name"><label for="f-name">Ім’я</label><input id="f-name" name="name" type="text" autocomplete="given-name" enterkeyhint="next" aria-describedby="name-note"><p class="note" id="name-note" hidden></p></div>
+            <div class="field" data-field="phone"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" enterkeyhint="next" placeholder="099 123 45 67" aria-describedby="phone-note"><p class="note" id="phone-note" hidden></p></div>
+            <div class="field" data-field="part"><label for="f-part">Запчастина <span>(необов’язково)</span></label><input id="f-part" name="part" type="text" autocomplete="off" enterkeyhint="done" placeholder="Наприклад, передні колодки"></div>
+          </div>
+          <div>
+            <div class="field">
+              <p class="cap">Повідомлення для менеджера</p>
+              <pre class="msg" id="msg">Доброго дня. Потрібен підбір запчастини за VIN.</pre>
+            </div>
+            <div class="send">
+              <a class="btn" id="send-tg" href="https://t.me/+380992909950" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Надіслати в Telegram</a>
+              <a class="btn" id="send-vb" href="viber://chat?number=%2B380992909950"><svg aria-hidden="true"><use href="#i-vb"/></svg>Надіслати у Viber</a>
+              <button class="btn copy" id="copy" type="button">Скопіювати текст</button>
+            </div>
+            <p id="status" role="status"></p>
+            <p class="small">Telegram відкриється з готовим текстом. Viber сам його не вставляє, тому ми скопіюємо повідомлення: вставте його в чат і натисніть «Надіслати».</p>
+            <p class="small">Сайт не зберігає ваші дані, вони є лише в повідомленні.</p>
           </div>
         </div>
-      </div>
-      <div class="hero-stamp">AutoStar · Стрий</div>
-    </section>
+      </form>
+    </div>
+  </section>
 
-    <section class="quick-request-wrap" aria-label="Швидкий запит">
-      <div class="container">
-        <form class="quick-request" id="quick-form">
-          <div class="quick-title"><strong>Запит у месенджер</strong><span>AutoStar · магазин автозапчастин у Стрию</span></div>
-          <div class="field"><label for="quick-car">Автомобіль</label><input id="quick-car" name="car" placeholder="Марка, модель, рік, двигун" autocomplete="off"></div>
-          <div class="field"><label for="quick-code">VIN / OEM / потрібна деталь</label><input id="quick-code" name="code" placeholder="VIN або назва запчастини" autocomplete="off"></div>
-          <div class="field"><label for="quick-phone">Ваш номер телефону (необов’язково)</label><input id="quick-phone" name="phone" type="tel" placeholder="+380…" autocomplete="tel"></div>
-          <div class="messenger-actions">
-            <button class="btn btn-primary" type="button" data-send="telegram">Надіслати у Telegram</button>
-            <button class="btn btn-viber" type="button" data-send="viber">Надіслати у Viber</button>
-          </div>
-          <p class="messenger-status" id="messenger-status" role="status" aria-live="polite">Повідомлення відкриється у вибраному месенджері. Перед відправленням перевірте текст і натисніть «Надіслати».</p>
-        </form>
+  <section class="place" id="place">
+    <div class="wrap">
+      <div>
+        <h2>Стрий, вул. Олесницького,&nbsp;9</h2>
+        <address class="addr">Магазин автозапчастин AutoStar, Львівська&nbsp;область, 82400</address>
+        <div class="go">
+          <a class="btn red" href="https://www.google.com/maps/dir/?api=1&amp;destination=AutoStar%2C%20%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%20%D0%9E%D0%BB%D0%B5%D1%81%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE%2C%209%2C%20%D0%A1%D1%82%D1%80%D0%B8%D0%B9&amp;destination_place_id=ChIJZ-kqaR1qOkcRyMVKMtSOxqs" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Прокласти маршрут</a>
+        </div>
+        <a class="tel" href="tel:+380992909950">099 290-99-50</a>
+      </div>
+      <div>
+        <p class="sign" id="sign" hidden></p>
+        <p class="when" id="when"></p>
+        <table class="hours" id="hours">
+          <caption class="sr">Години роботи</caption>
+          <tbody>
+          <tr data-days="1 2 3 4 5"><th scope="row">Понеділок – п’ятниця</th><td>9:00 – 18:00</td></tr>
+          <tr data-days="6"><th scope="row">Субота</th><td>9:00 – 15:00</td></tr>
+          <tr data-days="0"><th scope="row">Неділя</th><td>вихідний</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year">2026</span> AutoStar, магазин автозапчастин у Стрию</footer>
+
+<div class="dock" id="dock">
+  <a class="btn" href="https://t.me/+380992909950" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a>
+  <a class="btn" href="viber://chat?number=%2B380992909950"><svg aria-hidden="true"><use href="#i-vb"/></svg>Viber</a>
+  <a class="btn red" href="tel:+380992909950"><svg aria-hidden="true"><use href="#i-call"/></svg>Дзвонити</a>
 </div>
-    </section>
+<p class="toast" id="toast" role="status"></p>
 
-    <section class="section section-soft" id="categories">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Що можна підібрати</div>
-          <h2>Автозапчастини для легкових авто у Стрию</h2>
-          <p>У AutoStar можна звернутися щодо деталей двигуна, підвіски, гальм, фільтрів, мастил, електрики, освітлення та автоаксесуарів. Наявність і терміни постачання уточнюйте перед замовленням.</p>
-        </div>
-        <div class="category-grid">
-          <a class="category-card" href="#request" data-category="Двигун та система охолодження"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h2l2-3h7l2 3h3a2 2 0 0 1 2 2v5h-3l-2 2H8l-2-2H4z"/><path d="M9 7V4h5v3M2 12v3M22 12v3M10 12h4"/></svg></span><span class="category-text"><h3>Двигун та охолодження</h3><p>Деталі двигуна, ремені, помпи, термостати та компоненти охолодження.</p></span><span class="category-arrow">↗</span></a>
-          <a class="category-card" href="#request" data-category="Підвіска та рульове управління"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3m0 14v3M7 5l10 14M17 5 7 19M5 12h14"/><circle cx="12" cy="12" r="3"/></svg></span><span class="category-text"><h3>Підвіска та кермування</h3><p>Амортизатори, важелі, сайлентблоки, опори, тяги та наконечники.</p></span><span class="category-arrow">↗</span></a>
-          <a class="category-card" href="#request" data-category="Гальмівна система"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6"/></svg></span><span class="category-text"><h3>Гальмівна система</h3><p>Диски, колодки, супорти, датчики та гальмівна гідравліка.</p></span><span class="category-arrow">↗</span></a>
-          <a class="category-card" href="#request" data-category="ТО, мастила та фільтри"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v4l2 2v11H5V9l2-2z"/><path d="M7 7h10M9 12h6M9 16h6"/></svg></span><span class="category-text"><h3>ТО, мастила та фільтри</h3><p>Моторні оливи, фільтри, технічні рідини та витратні матеріали.</p></span><span class="category-arrow">↗</span></a>
-          <a class="category-card" href="#request" data-category="Електрика та запалювання"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg></span><span class="category-text"><h3>Електрика та запалювання</h3><p>Акумулятори, стартери, генератори, свічки та електронні компоненти.</p></span><span class="category-arrow">↗</span></a>
-          <a class="category-card" href="#request" data-category="Кузов та освітлення"><span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18l-2-6H5zM5 14l-1 4h16l-1-4M7 18v2m10-2v2"/><circle cx="7" cy="14" r="1"/><circle cx="17" cy="14" r="1"/></svg></span><span class="category-text"><h3>Кузов та освітлення</h3><p>Елементи кузова, дзеркала, фари, ліхтарі та зовнішні компоненти.</p></span><span class="category-arrow">↗</span></a>
-        </div>
-        <p class="category-note">Також можна уточнити наявність автохімії, шин, двірників, автомобільних килимків, чохлів, дефлекторів та інших автоаксесуарів у магазині AutoStar в Стрию.</p>
-      </div>
-    </section>
+<script>
+/* ---------- Форма, посилання, години. Працює без бібліотек ---------- */
+{
+  // Номер магазину для Telegram і Viber. Для зміни номера на всій сторінці
+  // замініть 380992909950 та 099 290-99-50 пошуком по файлу.
+  const PHONE = '380992909950';
+  // Години роботи за Києвом: день тижня (0 = неділя) → [відчинено, зачинено]
+  const HOURS = { 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 15] };
+  // Вихідні дати поза графіком, наприклад ['2027-01-01', '2027-05-02']
+  const DAYS_OFF = [];
 
-    <section class="section" id="about">
-      <div class="container why-grid">
-        <div class="why-visual" role="img" aria-label="Автомобільна майстерня та обладнання"><div class="visual-label"><strong>Правильна деталь — з першого підбору</strong><span>AutoStar / Stryi</span></div></div>
-        <div>
-          <div class="section-kicker">Ваш помічник у підборі</div>
-          <h2>Не просто продати деталь. Допомогти підібрати правильну.</h2>
-          <p style="color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:0">У різних комплектацій одного автомобіля можуть відрізнятися запчастини. Тому перед замовленням важливо звірити VIN, OEM-номер або параметри деталі.</p>
-          <div class="benefit-list">
-            <div class="benefit"><span class="benefit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><div><h3>Підбір за VIN та OEM</h3><p>Використовуємо дані автомобіля та номер деталі, щоб звірити сумісність перед замовленням.</p></div></div>
-            <div class="benefit"><span class="benefit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><div><h3>Оригінальні деталі та аналоги</h3><p>Можна підібрати варіант відповідно до вашого запиту та бюджету.</p></div></div>
-            <div class="benefit"><span class="benefit-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><div><h3>Пояснимо наявність і терміни</h3><p>Уточнимо доступність позиції, вартість та можливий спосіб отримання до оформлення замовлення.</p></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
+  const $ = id => document.getElementById(id);
+  const form = $('form'), vin = $('f-vin'), cells = $('cells'), status = $('status');
 
-    <section class="section section-soft" id="how">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Все просто</div>
-          <h2>Як замовити запчастину</h2>
-          <p>Щоб швидше отримати точну відповідь, підготуйте VIN-код автомобіля або номер потрібної деталі.</p>
-        </div>
-        <div class="process">
-          <article class="process-card"><div class="process-number">01</div><h3>Надішліть дані</h3><p>Вкажіть марку, модель, рік випуску та VIN або OEM-номер. Додайте фото деталі, якщо маєте.</p></article>
-          <article class="process-card"><div class="process-number">02</div><h3>Уточнимо підбір</h3><p>Менеджер перевірить сумісність, доступні варіанти, вартість і терміни постачання.</p></article>
-          <article class="process-card"><div class="process-number">03</div><h3>Погодимо замовлення</h3><p>Після узгодження ціни та умов домовимося про оплату й отримання запчастини.</p></article>
-        </div>
-      </div>
-    </section>
+  /* VIN: 17 символів, латиниця й цифри без I, O, Q */
+  const HINT = $('vin-note').textContent;
+  const LOOKALIKE = { А: 'A', В: 'B', С: 'C', Е: 'E', Н: 'H', К: 'K', М: 'M', Р: 'P', Т: 'T', У: 'Y', Х: 'X', І: '1', О: '0', I: '1', O: '0', Q: '0' };
+  const clean = raw => [...raw.toUpperCase()].map(c => LOOKALIKE[c] || c).filter(c => /[A-HJ-NPR-Z0-9]/.test(c)).join('');
+  let swapped = false;
+  cells.innerHTML = '<span></span>'.repeat(17);
+  const SAMPLE = 'AUT0STAR2027STRY1';   // бліда підказка на порожній табличці
 
-    <section class="section" id="request">
-      <div class="container">
-        <div class="request-band">
-          <div class="request-band-inner">
-            <div class="section-kicker">Підбір у Стрию</div>
-            <h2>Не знаєте точну назву деталі?</h2>
-            <p>Надішліть марку й модель авто, VIN або OEM-номер. Менеджер AutoStar допоможе уточнити потрібну запчастину, ціну та наявність.</p>
-            <a class="btn btn-primary" href="#quick-form">Заповнити запит</a>
-          </div>
-        </div>
-      </div>
-    </section>
+  const vinNote = (text, bad) => {
+    const n = $('vin-note');
+    n.textContent = text; n.classList.toggle('err', !!bad);
+    n.closest('[data-field]').classList.toggle('bad', !!bad);
+    vin.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  };
+  const drawVin = () => {
+    const at = document.activeElement === vin ? Math.min(vin.selectionStart, 16) : -1;
+    const shown = vin.value || (at < 0 ? SAMPLE : '');
+    [...cells.children].forEach((c, i) => {
+      if (c.textContent !== (shown[i] || '')) c.textContent = shown[i] || '';
+      c.classList.toggle('now', i === at);
+      c.classList.toggle('ghost', !vin.value);
+    });
+  };
+  vin.addEventListener('input', () => {
+    const raw = vin.value, caret = vin.selectionStart, full = clean(raw), value = full.slice(0, 17);
+    if (value !== raw) {
+      const pos = Math.min(clean(raw.slice(0, caret)).length, 17);
+      vin.value = value;
+      vin.setSelectionRange(pos, pos);
+    }
+    swapped = !!value && (swapped || /[IOQІО]/i.test(raw));
+    const tail = swapped ? ' У VIN немає літер I, O та Q, тому ми поставили 1 і 0. Перевірте.' : '';
+    if (full.length > 17) vinNote('У VIN рівно 17 символів, зайві ми відкинули. Звірте код.' + tail);
+    else if (value.length === 17) vinNote('Усі 17 символів на місці.' + tail);
+    else if (value) vinNote('Введено ' + value.length + ' із 17.' + tail);
+    else vinNote(/[А-ЯҐЄЇ]/i.test(raw) ? 'Перемкніть клавіатуру на латинські літери.' : HINT);
+    drawVin(); drawMessage();
+  });
+  for (const e of ['focus', 'blur', 'keyup', 'click', 'select']) vin.addEventListener(e, drawVin);
 
+  /* Повідомлення */
+  const phoneDigits = () => $('f-phone').value.replace(/\D/g, '');
+  const phonePretty = () => {
+    let d = phoneDigits();
+    if (/^0\d{9}$/.test(d)) d = '38' + d;
+    return /^380\d{9}$/.test(d) ? d.replace(/(\d\d)(\d{3})(\d{3})(\d\d)(\d\d)/, '+$1 $2 $3 $4 $5') : $('f-phone').value.trim();
+  };
+  const message = () => {
+    const rows = [['Ім’я', $('f-name').value.trim()], ['Телефон', phonePretty()], ['VIN', vin.value], ['Запчастина', $('f-part').value.trim()]].filter(r => r[1]);
+    return 'Доброго дня. Потрібен підбір запчастини за VIN.' + (rows.length ? '\n\n' + rows.map(r => r.join(': ')).join('\n') : '');
+  };
+  const drawMessage = () => { $('msg').textContent = message(); };
 
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Питання покупців</div>
-          <h2>Часті питання про автозапчастини в Стрию</h2>
-          <p>Коротко про підбір і замовлення деталей у магазині AutoStar.</p>
-        </div>
-        <div class="faq-list">
-          <details><summary>Чи можна підібрати запчастину за VIN-кодом?</summary><p>Так. Надішліть VIN-код, марку й модель автомобіля — менеджер допоможе перевірити потрібну деталь та її сумісність.</p></details>
-          <details><summary>Що робити, якщо не знаю OEM-номер?</summary><p>Напишіть назву деталі або опишіть проблему. За можливості додайте фото старої запчастини та дані автомобіля.</p></details>
-          <details><summary>Чи можна замовити деталь, якої немає в магазині?</summary><p>Уточніть потрібну позицію у менеджера AutoStar. Можливість замовлення, ціну та орієнтовний термін постачання повідомлять після перевірки.</p></details>
-          <details><summary>Де знаходиться магазин AutoStar?</summary><p>Магазин автозапчастин AutoStar знаходиться за адресою: м. Стрий, вул. Олесницького, 9, Львівська область, 82400.</p></details>
-        </div>
-      </div>
-    </section>
-    <section class="section section-soft" id="contacts">
-      <div class="container contacts-grid">
-        <div>
-          <div class="section-kicker">Завітайте або зв’яжіться</div>
-          <h2>Де купити автозапчастини у Стрию</h2>
-          <p style="color:var(--muted);font-size:14px;line-height:1.75">Завітайте до магазину AutoStar за адресою вул. Олесницького, 9 у Стрию або зателефонуйте, щоб уточнити підбір, ціну та наявність потрібної автозапчастини.</p>
-          <div class="contact-items">
-            <div class="contact-item"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Адреса магазину</small><address>Львівська область, м. Стрий,<br>вулиця Олесницького, 9, 82400</address></div></div>
-            <div class="contact-item"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg></span><div><small>Телефон</small><a href="tel:+380992909950">+38 (099) 290-99-50</a></div></div>
-            <div class="contact-item"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><path d="m9 9 2 2 4-4"/></svg></span><div><small>Маршрут до магазину</small><a href="https://www.google.com/maps/dir/?api=1&destination=AutoStar%2C%20вулиця%20Олесницького%2C%209%2C%20Стрий" target="_blank" rel="noopener">Прокласти маршрут у Google Maps</a></div></div>
-          </div>
-        </div>
-        <div class="map-wrap">
-          <iframe title="Розташування магазину AutoStar у Стрию" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1454.5537090884316!2d23.845815421300863!3d49.25827438005704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473a6a1d692ae967%3A0xabc68ed4324ac5c8!2sAutoStar!5e1!3m2!1suk!2spt!4v1770126279925!5m2!1suk!2spt" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </div>
-      </div>
-    </section>
-  </main>
+  /* Перевірка полів */
+  const note = (key, text) => {
+    const box = form.querySelector('[data-field=' + key + ']'), n = $(key + '-note');
+    n.textContent = text; n.hidden = !text; n.classList.toggle('err', !!text);
+    box.classList.toggle('bad', !!text);
+    $('f-' + key).setAttribute('aria-invalid', text ? 'true' : 'false');
+  };
+  const valid = () => {
+    let first = null;
+    if (vin.value.length !== 17) { vinNote(vin.value ? 'У VIN має бути рівно 17 символів, зараз ' + vin.value.length + '.' : 'Введіть VIN-код, 17 символів.', true); first = vin; }
+    const noName = $('f-name').value.trim().length < 2, n = phoneDigits().length, noPhone = n < 10 || n > 15;
+    note('name', noName ? 'Напишіть, як до вас звертатися.' : '');
+    note('phone', noPhone ? 'Вкажіть номер повністю, наприклад 099 123 45 67.' : '');
+    first = first || (noName && $('f-name')) || (noPhone && $('f-phone'));
+    if (first) { status.textContent = ''; first.focus({ preventScroll: true }); first.closest('[data-field]').scrollIntoView({ block: 'center' }); }
+    return !first;
+  };
+  form.addEventListener('input', e => {
+    if (e.target === vin) return;
+    if (e.target.id !== 'f-part' && e.target.getAttribute('aria-invalid') === 'true') note(e.target.name, '');
+    drawMessage();
+  });
+  form.addEventListener('submit', e => e.preventDefault());
+  form.addEventListener('keydown', e => {   // Enter переводить у наступне поле
+    if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+    e.preventDefault();
+    const all = [...form.querySelectorAll('input')], next = all[all.indexOf(e.target) + 1];
+    next ? next.focus() : e.target.blur();
+  });
 
-  <footer>
-    <div class="container footer-inner">
-      <div><div class="footer-brand">Auto<span>Star</span></div><div class="footer-copy">© <span id="year">2026</span> AutoStar. Усі права захищено.</div></div>
-      <div class="footer-note">Автозапчастини · Стрий, Україна</div>
-    </div>
-  </footer>
+  /* Копіювання: спершу синхронний спосіб, бо він устигає до відкриття Viber */
+  const copy = async text => {
+    const t = document.createElement('textarea');
+    t.value = text; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.append(t); t.select(); t.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { /* спробуємо інакше */ }
+    t.remove();
+    if (navigator.clipboard) {
+      const modern = navigator.clipboard.writeText(text).then(() => true, () => false);
+      ok = await Promise.race([modern, new Promise(r => setTimeout(r, 300, false))]) || ok;
+    }
+    return ok;
+  };
+  const selectMessage = () => { const r = document.createRange(); r.selectNodeContents($('msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
 
-  <a class="mobile-call" href="tel:+380992909950" aria-label="Зателефонувати в AutoStar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg></a>
+  $('send-tg').addEventListener('click', e => {
+    if (!valid()) return e.preventDefault();
+    e.currentTarget.href = 'https://t.me/+' + PHONE + '?text=' + encodeURIComponent(message());
+    status.textContent = 'Відкриваємо Telegram. Перевірте текст у чаті й натисніть «Надіслати».';
+  });
+  $('send-vb').addEventListener('click', async e => {
+    e.preventDefault();
+    if (!valid()) return;
+    if (await copy(message())) {
+      status.textContent = 'Текст скопійовано. У чаті Viber натисніть на поле повідомлення, виберіть «Вставити» і надішліть. Якщо Viber не відкрився, номер магазину: +38 099 290-99-50.';
+      location.href = 'viber://chat?number=%2B' + PHONE;
+    } else {
+      selectMessage();
+      status.textContent = 'Браузер не дав скопіювати текст. Ми його виділили: скопіюйте вручну, а потім відкрийте чат Viber за номером +38 099 290-99-50.';
+    }
+  });
+  $('copy').addEventListener('click', async () => {
+    const ok = await copy(message());
+    if (!ok) selectMessage();
+    status.textContent = ok ? 'Текст скопійовано, вставте його в будь-який чат.' : 'Браузер не дав скопіювати текст. Ми його виділили, скопіюйте вручну.';
+  });
 
-  <script src="./messenger-config.js"></script>
-  <script>
-    (function () {
-      const nav = document.getElementById('site-nav');
-      const menuToggle = document.getElementById('menu-toggle');
-      const closeMenu = () => {
-        nav.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Відкрити меню');
-        document.body.classList.remove('menu-open');
-      };
-      menuToggle.addEventListener('click', () => {
-        const isOpen = nav.classList.toggle('is-open');
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-        menuToggle.setAttribute('aria-label', isOpen ? 'Закрити меню' : 'Відкрити меню');
-        document.body.classList.toggle('menu-open', isOpen);
+  /* Картка розділу вписує назву у форму */
+  document.querySelectorAll('[data-part]').forEach(a => a.addEventListener('click', () => { $('f-part').value = a.dataset.part; drawMessage(); }));
+
+  /* Viber не встановлено: підкажемо номер */
+  let toastTimer;
+  document.querySelectorAll('#cta a[href^=viber], #dock a[href^=viber]').forEach(a => a.addEventListener('click', () => setTimeout(() => {
+    if (document.hidden || !document.hasFocus()) return;
+    $('toast').textContent = 'Viber не відкрився? Номер магазину: +38 099 290-99-50';
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 7000);
+  }, 1800)));
+
+  /* Години роботи за київським часом */
+  const kyiv = shift => {
+    const at = new Date(Date.now() + shift * 864e5), opt = { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false };
+    let p;
+    try { p = new Intl.DateTimeFormat('en-GB', { ...opt, timeZone: 'Europe/Kyiv' }).formatToParts(at); }
+    catch { p = new Intl.DateTimeFormat('en-GB', { ...opt, timeZone: 'Europe/Kiev' }).formatToParts(at); }
+    const g = Object.fromEntries(p.map(x => [x.type, x.value])), date = g.year + '-' + g.month + '-' + g.day;
+    return { date, day: new Date(date + 'T12:00:00Z').getUTCDay(), hour: +g.hour % 24 + g.minute / 60 };
+  };
+  const shift = d => DAYS_OFF.includes(d.date) ? null : HOURS[d.day];
+  const drawHours = () => {
+    const now = kyiv(0), today = shift(now), open = !!today && now.hour >= today[0] && now.hour < today[1];
+    let text = 'Сьогодні працюємо до ' + (today || [])[1] + ':00.';
+    if (!open) {
+      let i = today && now.hour < today[0] ? 0 : 1;
+      while (i < 8 && !shift(kyiv(i))) i++;
+      const next = kyiv(i), names = ['неділю', 'понеділок', 'вівторок', 'середу', 'четвер', 'п’ятницю', 'суботу'];
+      text = 'Чекаємо на вас ' + (i === 0 ? 'сьогодні' : i === 1 ? 'завтра' : 'у ' + names[next.day]) + ' з ' + (shift(next) || [9])[0] + ':00.';
+    }
+    $('sign').textContent = open ? 'Відчинено' : 'Зачинено';
+    $('sign').classList.toggle('on', open);
+    $('sign').hidden = false;
+    $('when').textContent = text + ' У свята графік може бути іншим.';
+    document.querySelectorAll('#hours tr').forEach(r => r.classList.toggle('today', r.dataset.days.split(' ').includes(String(now.day))));
+  };
+  drawHours(); setInterval(drawHours, 60000);
+  $('year').textContent = new Date().getFullYear();
+
+  /* Шапка та кнопки зв’язку внизу екрана */
+  const seen = {}, dock = () => $('dock').classList.toggle('on', !seen.cta && !seen.form);
+  new IntersectionObserver(([e]) => { seen.cta = e.isIntersecting || e.boundingClientRect.top > 0; dock(); }).observe($('cta'));
+  new IntersectionObserver(([e]) => { seen.form = e.isIntersecting; dock(); }, { rootMargin: '-25% 0px -25%' }).observe(form);
+  const stuck = () => $('top-bar').classList.toggle('stuck', scrollY > 30);
+  addEventListener('scroll', stuck, { passive: true }); stuck();
+  drawVin(); drawMessage();
+}
+</script>
+
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script type="module">
+/* ---------- Анімації та 3D-диск. Якщо бібліотека не завантажилась, сторінка лишається робочою ---------- */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wheel = { brakeUntil: 0, hold: false, brake: false, push: 0 };  // спільний стан диска
+
+if (window.gsap && window.ScrollTrigger && !calm) {
+  gsap.registerPlugin(ScrollTrigger);
+  const color = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  // Ділить текст на літери. Для екранних читачів лишається цілий рядок.
+  const letters = el => {
+    const sr = document.createElement('span'), show = document.createElement('span');
+    sr.className = 'sr'; show.setAttribute('aria-hidden', 'true');
+    el.childNodes.forEach(n => {
+      if (n.nodeName === 'BR') { show.append(document.createElement('br')); sr.append(' '); return; }
+      sr.append(n.textContent);
+      n.textContent.split(/(\s+)/).forEach(word => {
+        if (!word.trim()) return show.append(word);
+        const w = document.createElement('span'); w.className = 'w';
+        [...word].forEach(ch => { const c = document.createElement('span'); c.textContent = ch; w.append(c); });
+        show.append(w);
       });
-      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-      window.addEventListener('resize', () => { if (window.innerWidth > 700) closeMenu(); });
+    });
+    const source = [...el.childNodes].map(n => n.cloneNode(true));
+    el.replaceChildren(sr, show);
+    return { chars: show.querySelectorAll('.w > span'), restore: () => el.replaceChildren(...source) };
+  };
+  // Літери вмикаються врозкид, як у вивіски
+  const ignite = (el, each) => {
+    const lit = color(el.closest('.plate') ? '--ink' : '--light');
+    const dim = el.closest('.plate') ? '#a9b2b9' : '#454d54';
+    const { chars, restore } = letters(el);
+    gsap.set(chars, { color: dim });
+    return gsap.timeline({ paused: true, onComplete: restore })
+      .to(chars, { keyframes: [{ color: lit, duration: .05 }, { color: dim, duration: .08 }, { color: lit, duration: .16 }], stagger: { each, from: 'random' } });
+  };
 
-      const form = document.getElementById('quick-form');
-      const status = document.getElementById('messenger-status');
-      const cfg = window.AUTOSTAR_CONTACTS || {};
-      const buttons = document.querySelectorAll('[data-send]');
-      const phoneNumber = String(cfg.phoneNumber || '').replace(/\D/g, '');
-      const hasPhone = /^380\d{9}$/.test(phoneNumber);
-      const hasTelegram = hasPhone;
-      const hasViber = hasPhone;
-      buttons.forEach(button => { button.hidden = !(button.dataset.send === 'telegram' ? hasTelegram : hasViber); });
-      if (!hasPhone) {
-        status.textContent = 'Контактний номер ще не налаштований. Зверніться до AutoStar телефоном.';
-      }
+  // Головний екран: логотип загоряється, за ним слоган
+  const slogan = $('#slogan');
+  const intro = ignite(slogan, .042);
+  slogan.style.animation = 'none';
+  gsap.timeline({ delay: .15 })
+    .fromTo('.logo svg', { opacity: .2 }, { keyframes: [{ opacity: 1, duration: .07 }, { opacity: .35, duration: .1 }, { opacity: 1, duration: .3 }] })
+    .add(() => intro.play(), .3);
 
-      function makeMessage() {
-        const data = new FormData(form);
-        const car = String(data.get('car') || '').trim();
-        const code = String(data.get('code') || '').trim();
-        const phone = String(data.get('phone') || '').trim();
-        return [
-          'Доброго дня! Хочу підібрати автозапчастину в AutoStar (Стрий).',
-          '',
-          'Автомобіль: ' + (car || 'не вказано'),
-          'VIN / OEM / потрібна деталь: ' + (code || 'не вказано'),
-          'Мій телефон: ' + (phone || 'не вказано'),
-          '',
-          'Джерело: сайт AutoStar — https://lex794.github.io/autostar/'
-        ].join('\n');
-      }
+  // Заголовки розділів
+  $$('main h2').forEach(h => { const t = ignite(h, .025); ScrollTrigger.create({ trigger: h, start: 'top 84%', once: true, onEnter: () => t.play() }); });
 
-      buttons.forEach(button => button.addEventListener('click', () => {
-        const message = makeMessage();
-        const data = new FormData(form);
-        const car = String(data.get('car') || '').trim();
-        const code = String(data.get('code') || '').trim();
-        if (!car && !code) {
-          status.textContent = 'Вкажіть автомобіль або VIN / OEM / назву потрібної деталі — тоді підготуємо повідомлення.';
-          document.getElementById('quick-car').focus();
-          return;
-        }
-        const messenger = button.dataset.send;
-        if (!hasPhone) {
-          status.textContent = 'Не вдалося визначити номер магазину. Зателефонуйте: +38 (099) 290-99-50.';
-          return;
-        }
-        if (messenger === 'telegram') {
-          // Telegram phone-number deep link. The account must allow discovery by phone number.
-          const link = 'https://t.me/+' + phoneNumber + '?text=' + encodeURIComponent(message);
-          window.location.href = link;
-        } else {
-          // Viber Business click-to-chat link, with a pre-filled draft for the customer.
-          const link = 'https://viber.me/' + phoneNumber + '?draft=' + encodeURIComponent(message);
-          window.location.href = link;
-        }
-      }));
+  // Креслення: деталі сходяться по осі, лінії промальовуються
+  $$('.draw').forEach((svg, i) => {
+    const lines = [...svg.querySelectorAll('g path, g circle')];
+    lines.forEach(l => { const n = l.getTotalLength(); l.style.strokeDasharray = n; l.style.strokeDashoffset = n; });
+    svg.classList.add('apart');
+    ScrollTrigger.create({
+      trigger: svg, start: 'top 86%', once: true,
+      onEnter: () => gsap.to(lines, {
+        strokeDashoffset: 0, duration: .9, ease: 'power2.inOut', stagger: .025, delay: i % 3 * .08,
+        onStart: () => setTimeout(() => svg.classList.remove('apart'), 420),
+        onComplete: () => lines.forEach(l => l.removeAttribute('style'))
+      })
+    });
+  });
 
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        const preferred = hasTelegram ? document.querySelector('[data-send=\"telegram\"]') : (hasViber ? document.querySelector('[data-send=\"viber\"]') : null);
-        if (preferred) preferred.click();
-        else status.textContent = 'Не вдалося відкрити месенджер. Зателефонуйте: +38 (099) 290-99-50.';
-      });
+  // Магістраль від кроку до кроку
+  const runs = $$('#steps .run'), nuts = $$('#steps .nut svg'), pipe = gsap.timeline({ scrollTrigger: { trigger: '#steps', start: 'top 80%', end: 'bottom 90%', scrub: .5 } });
+  gsap.set(nuts, { stroke: '#59626a' });
+  gsap.set('.fork p', { '--on': 0 });
+  nuts.forEach((n, i) => {
+    pipe.to(n, { stroke: color('--neon'), rotation: 60, transformOrigin: '50% 50%', duration: .3 });
+    pipe.fromTo(runs[i], { scaleY: 0 }, { scaleY: 1, duration: 1, ease: 'none' });
+  });
+  pipe.to('.fork p', { '--on': 1, duration: .2, stagger: .3 }, '-=.45');
 
-      document.querySelectorAll('[data-category]').forEach(card => {
-        card.addEventListener('click', () => {
-          const quickCode = document.getElementById('quick-code');
-          quickCode.value = card.getAttribute('data-category');
-        });
-      });
-      document.getElementById('year').textContent = String(new Date().getFullYear());
-    })();
-  </script>
+  // Легкий паралакс
+  gsap.to('#disc', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, onUpdate: t => { wheel.push = gsap.utils.clamp(-4, 4, t.getVelocity() / 500); } } });
+  gsap.fromTo('.rotor', { rotation: -50 }, { rotation: 60, ease: 'none', scrollTrigger: { trigger: '.why', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.plate', { y: 60, ease: 'none', scrollTrigger: { trigger: '.plate', start: 'top bottom', end: 'top 45%', scrub: true } });
+
+  // Кнопка тисне, як педаль
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.btn'); if (!b) return;
+    gsap.to(b, { scale: .955, duration: .1 });
+    addEventListener('pointerup', () => gsap.to(b, { scale: 1, duration: .6, ease: 'elastic.out(1, .45)' }), { once: true });
+    addEventListener('pointercancel', () => gsap.to(b, { scale: 1, duration: .2 }), { once: true });
+  });
+  // Набрані символи VIN вибиваються на табличці
+  new MutationObserver(list => list.forEach(m => { if (m.target.textContent) gsap.fromTo(m.target, { scale: 1.5 }, { scale: 1, duration: .22, ease: 'power3.out', clearProps: 'transform' }); }))
+    .observe($('#cells'), { childList: true, subtree: true });
+}
+
+/* ---------- Гальмівний диск ---------- */
+const box = $('#disc'), canvas = box.querySelector('canvas');
+const weak = () => {
+  const mem = navigator.deviceMemory, net = navigator.connection || {};
+  if (mem && mem <= 2 || net.saveData || /2g/.test(net.effectiveType || '')) return true;
+  const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+  if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return !gl;
+};
+
+if (!calm && !weak()) {
+  try {
+    if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));   // спершу текст і кнопки
+    await start(await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js'));
+  } catch (e) { console.info('3D-диск недоступний, показано малюнок', e); }
+}
+
+async function start(THREE) {
+  const TAU = Math.PI * 2, rad = THREE.MathUtils.degToRad;
+  const breathe = () => new Promise(r => setTimeout(r));   // ділимо підготовку на частини, щоб сторінка не завмирала
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--fill').trim() || '#d41f3b';
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(26, 1, 1, 30);
+  camera.position.z = 8.5;
+
+  // Світло: світлові панелі, що відбиваються в металі, і червоний відблиск неону знизу
+  const studio = new THREE.Scene();
+  studio.background = new THREE.Color(0x0b0d0f);
+  for (const [color, power, w, h, x, y, z] of [
+    [0xffffff, 15, 5, 1.3, -1.5, 6, 3.5], [0xe6eef5, 9, 1.3, 6, 7, 1.2, 3], [0xd5dee6, 1.1, 3.4, 3.4, -6.6, -1.2, 3.8],
+    [0xff1f3d, 7, .7, 4.4, -3.6, -6, 1.2], [0xaebbc7, 1.4, 9, 2.4, 3, -6, 4], [0xe3edf6, 9, .8, 5, 4.4, .6, 6.4], [0xe8eef4, 1.6, 5, 4, 3, 2, 8]
+  ]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(power), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m);
+  }
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const env = scene.environment = pmrem.fromScene(studio, .02).texture;
+  pmrem.dispose();
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-3, 5, 6);
+  const side = new THREE.DirectionalLight(0xe6f0fa, 1.5); side.position.set(6, 1, 7);
+  const glow = new THREE.PointLight(0xff1f3d, 3, 12, 2); glow.position.set(-3.2, -2.6, 1.6);
+  scene.add(key, side, glow);
+
+  await breathe();
+
+  // Текстури малюються на canvas, щоб не завантажувати файли
+  const paintTex = (s, h, draw, srgb) => {
+    const c = document.createElement('canvas'); c.width = s; c.height = h; draw(c.getContext('2d'), s, h);
+    const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    return t;
+  };
+  const SPAN = 3.2, fit = t => { t.repeat.set(1 / SPAN, 1 / SPAN); t.offset.set(.5, .5); return t; };
+  const slots = (g, s, color, width) => {   // косі прорізи
+    g.strokeStyle = color; g.lineWidth = width; g.lineCap = 'round';
+    for (let k = 0; k < 6; k++) {
+      g.beginPath();
+      for (let i = 0; i <= 20; i++) { const r = (.93 + i / 40) / SPAN * s, a = k / 6 * TAU + .3 + i * .021; g.lineTo(s / 2 + Math.cos(a) * r, s / 2 - Math.sin(a) * r); }
+      g.stroke();
+    }
+  };
+  const rings = (g, s, step, line, shade) => {   // сліди токарного різця
+    for (let r = .8; r < 1.52; r += step) { g.strokeStyle = shade(); g.lineWidth = line; g.beginPath(); g.arc(s / 2, s / 2, r / SPAN * s, 0, TAU); g.stroke(); }
+  };
+  const groove = fit(paintTex(1024, 1024, (g, s) => {
+    g.fillStyle = '#808080'; g.fillRect(0, 0, s, s);
+    rings(g, s, .0042, 1.6, () => { const v = 128 + (Math.random() - .5) * 120 | 0; return `rgb(${v},${v},${v})`; });
+    slots(g, s, '#000', 12);
+  }));
+  const steelMap = fit(paintTex(1024, 1024, (g, s) => {
+    g.fillStyle = '#c3c8cd'; g.fillRect(0, 0, s, s);
+    rings(g, s, .006, 2, () => { const v = 176 + Math.random() * 44 | 0; return `rgba(${v},${v + 3},${v + 6},.55)`; });
+    slots(g, s, '#e6eaed', 15); slots(g, s, '#4b5157', 10);
+  }, true));
+  const heatMap = fit(paintTex(512, 512, (g, s) => {
+    g.fillStyle = '#000'; g.fillRect(0, 0, s, s);
+    const q = r => r / SPAN * s, c = g.createRadialGradient(s / 2, s / 2, q(.84), s / 2, s / 2, q(1.5));
+    [[0, '#1c0002'], [.28, '#b0061a'], [.55, '#ff2a22'], [.82, '#c00a1c'], [1, '#4a0006']].forEach(([p, v]) => c.addColorStop(p, v));
+    g.fillStyle = c; g.beginPath(); g.arc(s / 2, s / 2, q(1.5), 0, TAU); g.arc(s / 2, s / 2, q(.84), 0, TAU, true); g.fill();
+    slots(g, s, '#100000', 6);
+  }, true));
+  await breathe();
+  // Відблиск тягнеться від центра назовні, як на точеному металі
+  const N = 128, px = new Uint8Array(N * N * 4);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const a = Math.atan2(y - N / 2 + .5, x - N / 2 + .5), i = (y * N + x) * 4;
+    px[i] = (Math.cos(a) * .5 + .5) * 255; px[i + 1] = (Math.sin(a) * .5 + .5) * 255; px[i + 2] = px[i + 3] = 255;
+  }
+  const radial = fit(new THREE.DataTexture(px, N, N));
+  radial.magFilter = radial.minFilter = THREE.LinearFilter; radial.needsUpdate = true;
+
+  const metal = (color, metalness, roughness) => new THREE.MeshStandardMaterial({ color, metalness, roughness });
+  const steel = new THREE.MeshPhysicalMaterial({
+    map: steelMap, metalness: 1, roughness: .34, bumpMap: groove, bumpScale: .9, anisotropy: .9, anisotropyMap: radial,
+    envMap: env, emissive: 0xffffff, emissiveMap: heatMap, emissiveIntensity: 0
+  });
+  const edge = metal(0x8b9299, 1, .42); edge.emissive.set(0xff2030); edge.emissiveIntensity = 0;
+  const iron = metal(0x5a6169, .7, .5), dark = metal(0x1b1e21, .4, .7), bolt = metal(0xc9ced3, 1, .28);
+  const paint = new THREE.MeshPhysicalMaterial({ color: accent, roughness: .4, clearcoat: .7, clearcoatRoughness: .16 });
+
+  const root = new THREE.Group(), spin = new THREE.Group(), caliper = new THREE.Group();
+  root.add(spin, caliper); scene.add(root);
+  const add = (geo, mat, parent, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.z = z; parent.add(m); return m; };
+  const solid = (shape, depth, bevel, steps = 1, curve = 1) => new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: steps, curveSegments: curve });
+  const circle = (r, n, x = 0, y = 0) => Array.from({ length: n }, (_, i) => new THREE.Vector2(x + Math.cos(i / n * TAU) * r, y + Math.sin(i / n * TAU) * r));
+  const cyl = (r1, r2, h, mat, x, y, z, seg, parent = spin) => { const m = add(new THREE.CylinderGeometry(r1, r2, h, seg), mat, parent, z); m.rotation.x = Math.PI / 2; m.position.x = x; m.position.y = y; };
+
+  // Два робочі кільця з перфорацією та ребра охолодження між ними
+  const plate = new THREE.Shape(circle(1.5, 160));
+  plate.holes.push(new THREE.Path(circle(.84, 96)));
+  for (let k = 0; k < 12; k++) for (let i = 0; i < 4; i++) {
+    const r = .96 + i * .142, a = k / 12 * TAU + i * .1;
+    plate.holes.push(new THREE.Path(circle(.034, 14, Math.cos(a) * r, Math.sin(a) * r)));
+  }
+  const ring = solid(plate, .066, .012, 2);
+  add(ring, [steel, edge], spin, .062); add(ring, [steel, edge], spin, -.128);
+  const vanes = new THREE.InstancedMesh(new THREE.BoxGeometry(.6, .03, .11), edge, 48), tmp = new THREE.Object3D();
+  for (let i = 0; i < 48; i++) { const a = i / 48 * TAU; tmp.position.set(Math.cos(a) * 1.17, Math.sin(a) * 1.17, 0); tmp.rotation.z = a + .28; tmp.updateMatrix(); vanes.setMatrixAt(i, tmp.matrix); }
+  spin.add(vanes);
+
+  await breathe();
+
+  // Центральна частина, маркування, шпильки з гайками
+  const profile = [[.9, .02], [.86, .1], [.835, .16], [.82, .36], [.8, .4], [.765, .425], [.74, .43]].map(p => new THREE.Vector2(...p));
+  add(new THREE.LatheGeometry(profile, 96), iron, spin).rotation.x = Math.PI / 2;
+  const cap = new THREE.Shape(circle(.75, 96));
+  cap.holes.push(new THREE.Path(circle(.3, 48)));
+  for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + .31; cap.holes.push(new THREE.Path(circle(.026, 14, Math.cos(a) * .53, Math.sin(a) * .53))); }
+  add(solid(cap, .05, .008), iron, spin, .372);
+  const mark = metal(0xaab2ba, .9, .4); mark.transparent = true;
+  mark.alphaMap = paintTex(1024, 1024, (g, s) => {
+    g.fillStyle = '#000'; g.fillRect(0, 0, s, s); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '800 64px "Fira Sans Extra Condensed", "Arial Narrow", sans-serif';
+    const t = 'MIN TH 22 MM      AUTOSTAR      СТРИЙ      '.repeat(2);
+    [...t].forEach((ch, i) => { g.save(); g.translate(s / 2, s / 2); g.rotate(i / t.length * TAU); g.fillText(ch, 0, -s * .452); g.restore(); });
+  });
+  add(new THREE.RingGeometry(.6, .74, 96), mark, spin, .432);
+  cyl(.29, .29, .3, dark, 0, 0, .36, 48); cyl(.2, .25, .1, bolt, 0, 0, .55, 48); cyl(.1, .19, .035, bolt, 0, 0, .617, 48);
+  for (let i = 0; i < 5; i++) { const a = i / 5 * TAU, x = Math.cos(a) * .53, y = Math.sin(a) * .53; cyl(.047, .047, .3, bolt, x, y, .55, 18); cyl(.094, .094, .1, bolt, x, y, .47, 6); }
+
+  // Супорт: не обертається, колір бере з --fill
+  const P = (r, deg) => [Math.sin(rad(deg)) * r, Math.cos(rad(deg)) * r];
+  const body = new THREE.Shape();
+  body.moveTo(...P(1.14, -34)); body.quadraticCurveTo(...P(1.02, -34), ...P(1, -28)); body.lineTo(...P(1, 28));
+  body.quadraticCurveTo(...P(1.02, 34), ...P(1.14, 34)); body.lineTo(...P(1.62, 38)); body.quadraticCurveTo(...P(1.8, 38.6), ...P(1.8, 33));
+  body.absarc(0, 0, 1.8, rad(57), rad(123)); body.quadraticCurveTo(...P(1.8, -38.6), ...P(1.62, -38)); body.closePath();
+  const half = solid(body, .2, .07, 5, 28);
+  add(half, paint, caliper, .33); add(half, paint, caliper, -.53);
+  const sector = (r0, r1, a, b) => { const s = new THREE.Shape(); s.absarc(0, 0, r1, rad(90 - b), rad(90 - a)); s.absarc(0, 0, r0, rad(90 - a), rad(90 - b), true); return s; };
+  add(solid(sector(1.57, 1.79, -33, -13), .7, .02, 2, 12), paint, caliper, -.35); add(solid(sector(1.57, 1.79, 13, 33), .7, .02, 2, 12), paint, caliper, -.35);
+  const pad = solid(sector(.92, 1.46, -25, 25), .1, 0, 1, 20);
+  add(pad, dark, caliper, .15); add(pad, dark, caliper, -.25);
+  for (const d of [-9, 9]) cyl(.028, .028, .9, bolt, ...P(1.63, d), 0, 12, caliper);
+  for (const d of [-32.5, 32.5]) cyl(.07, .07, .05, bolt, ...P(1.5, d), .61, 6, caliper);
+  const name = add(new THREE.PlaneGeometry(1.32, .33), new THREE.MeshBasicMaterial({
+    transparent: true, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2,
+    map: paintTex(1024, 256, (g, w, h) => {
+      const k = 940 / 811, p = new Path2D($('#logo-path').getAttribute('d'));
+      g.translate(42, (h - 173 * k) / 2); g.scale(k, k); g.fillStyle = g.strokeStyle = '#fff'; g.lineWidth = 9; g.lineJoin = 'round'; g.fill(p); g.stroke(p);
+    }, true)
+  }), caliper, .604);
+  name.position.y = 1.4;
+  const shade = add(new THREE.PlaneGeometry(2.6, 1.5), new THREE.MeshBasicMaterial({
+    transparent: true, depthWrite: false, color: 0,
+    map: paintTex(128, 128, (g, s) => { const c = g.createRadialGradient(64, 64, 10, 64, 64, 64); c.addColorStop(0, 'rgba(0,0,0,.95)'); c.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = c; g.fillRect(0, 0, s, s); })
+  }), caliper, .146);
+  shade.position.y = 1.12;
+  caliper.rotation.z = rad(38);
+
+  await breathe();
+
+  /* Рух: сам обертається, нахиляється за курсором, крутиться пальцем, гальмує від натискання */
+  const IDLE = .55, s = { a: .4, w: 0, heat: 0, x: 0, y: 0, tx: 0, ty: 0 };
+  const ease = (dt, k) => 1 - Math.exp(-dt * k);
+  const pose = () => {
+    root.position.set(.12, -.17, 0);
+    root.rotation.set(.16 + s.y * .2, -.52 + s.x * .3, 0);
+    spin.rotation.z = s.a;
+    const h = s.heat * s.heat * (3 - 2 * s.heat);
+    steel.emissiveIntensity = h * 1.45; edge.emissiveIntensity = h * .7;
+    steel.envMapIntensity = 1 - h * .75; steel.color.setScalar(1 - h * .55);
+    box.style.setProperty('--heat', h.toFixed(3));
+  };
+  let boost = 0;   // до цієї миті диск розкручується
+  const step = (dt, now) => {
+    if (now < boost) s.w += (9 - s.w) * ease(dt, 5);
+    else if (wheel.brake || now < wheel.brakeUntil) {
+      s.heat = Math.min(1, s.heat + dt * (.5 + Math.min(1.6, Math.abs(s.w))));
+      s.w -= s.w * ease(dt, 3.2);
+    } else {
+      s.heat = Math.max(0, s.heat - dt * .4);
+      if (!wheel.hold) s.w += (IDLE + wheel.push - s.w) * ease(dt, wheel.push ? 2.4 : .9);
+    }
+    wheel.push *= 1 - ease(dt, 4);
+    if (!wheel.hold) s.a -= s.w * dt;
+    s.x += (s.tx - s.x) * ease(dt, 4); s.y += (s.ty - s.y) * ease(dt, 4);
+  };
+
+  let dpr = Math.min(devicePixelRatio || 1, innerWidth < 900 ? 1.75 : 2);
+  const resize = () => { const w = box.clientWidth; if (w) { renderer.setPixelRatio(dpr); renderer.setSize(w, w, false); } };
+  new ResizeObserver(resize).observe(box); resize(); pose();
+
+  let raf = 0, last = 0, frames = 0, sum = 0, lowered = false;
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  const still = () => { stop(); box.classList.remove('live'); box.style.removeProperty('--heat'); renderer.dispose(); play = () => {}; };
+  const frame = t => {
+    raf = requestAnimationFrame(frame);
+    const ms = t - last; if (ms < 11) return;   // на екранах 120 Гц досить 60 кадрів
+    last = t;
+    step(Math.min(ms, 50) / 1000, t); pose(); renderer.render(scene, camera);
+    // Телефон не встигає: спершу зменшуємо роздільність, потім показуємо малюнок
+    if (++frames > 20 && ms < 400) sum += ms;
+    if (frames === 80) {
+      const avg = sum / 60;
+      if (avg > 45 && lowered) return still();
+      if (avg > 36 && !lowered) { lowered = true; dpr = 1; resize(); }
+      frames = 0; sum = 0;
+    }
+  };
+  let play = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible && !document.hidden ? play() : stop(); }).observe(box);
+  document.addEventListener('visibilitychange', () => { document.hidden || !visible ? stop() : play(); });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); still(); });
+
+  await renderer.compileAsync(scene, camera);
+  renderer.render(scene, camera);
+  box.classList.add('live');
+  // Вступ: диск розкручується і гальмує
+  setTimeout(() => { boost = performance.now() + 1100; wheel.brakeUntil = boost + 1300; }, 500);
+
+  // Мишка й дотик
+  const angle = e => { const r = box.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height * .53, e.clientX - r.left - r.width * .49); };
+  let grab = null;
+  box.addEventListener('pointerdown', e => { grab = { x: e.clientX, y: e.clientY, a: angle(e), t: e.timeStamp, start: e.timeStamp, moved: false }; wheel.brake = true; box.setPointerCapture(e.pointerId); });
+  box.addEventListener('pointermove', e => {
+    if (!grab) return;
+    if (!grab.moved && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) > 8) { grab.moved = wheel.hold = true; wheel.brake = false; }
+    if (!grab.moved) return;
+    const a = angle(e), turn = Math.atan2(Math.sin(a - grab.a), Math.cos(a - grab.a));
+    s.a -= turn; s.w = Math.max(-14, Math.min(14, turn / Math.max(8, e.timeStamp - grab.t) * 1000));
+    grab.a = a; grab.t = e.timeStamp;
+  });
+  const release = e => { if (!grab) return; if (!grab.moved && e.type === 'pointerup' && e.timeStamp - grab.start < 250) wheel.brakeUntil = performance.now() + 900; grab = null; wheel.brake = wheel.hold = false; };
+  box.addEventListener('pointerup', release); box.addEventListener('pointercancel', release);
+  if (matchMedia('(hover: hover)').matches) {
+    addEventListener('pointermove', e => { s.tx = e.clientX / innerWidth * 2 - 1; s.ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+    const call = $('#cta .red');
+    call.addEventListener('pointerenter', () => { wheel.brake = true; }); call.addEventListener('pointerleave', () => { wheel.brake = false; });
+  }
+}
+</script>
+<!-- Малюнок диска для слабких телефонів і режиму без анімацій (WebP, вбудований у сторінку) -->
+<style>.still{background-image:url(data:image/webp;base64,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)}</style>
 </body>
 </html>
